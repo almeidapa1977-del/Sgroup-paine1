@@ -1652,17 +1652,40 @@
       updateMonthlyCycleChart();
     }
 
+    // Normaliza datas vindas do formulário, Google Sheets (ISO/Date/serial) e CSV.
     function parseDateBR(dateStr) {
-      if (!dateStr) return null;
-      const clean = String(dateStr).trim();
-      if (clean.includes('/')) {
-        const [d, m, y] = clean.split('/').map(Number);
-        if (y && m && d) return new Date(y, m - 1, d);
-      } else if (clean.includes('-')) {
-        const [y, m, d] = clean.split('-').map(Number);
-        if (y && m && d) return new Date(y, m - 1, d);
+      if (dateStr === null || dateStr === undefined || dateStr === '') return null;
+      if (dateStr instanceof Date && !isNaN(dateStr.getTime())) {
+        return new Date(dateStr.getFullYear(), dateStr.getMonth(), dateStr.getDate());
       }
-      return null;
+      // Datas numéricas serializadas pelo Google Sheets/Excel.
+      if (typeof dateStr === 'number' && dateStr > 1000 && dateStr < 100000) {
+        const base = new Date(Date.UTC(1899, 11, 30));
+        base.setUTCDate(base.getUTCDate() + Math.floor(dateStr));
+        return new Date(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate());
+      }
+      const clean = String(dateStr).trim();
+      // DD/MM/YYYY ou DD/MM/YY, incluindo datas que vieram com hora.
+      const br = clean.match(/^(\d{1,2})[\/](\d{1,2})[\/](\d{2,4})/);
+      if (br) {
+        let y = Number(br[3]); if (y < 100) y += y < 50 ? 2000 : 1900;
+        const d = Number(br[1]), m = Number(br[2]);
+        if (y && m >= 1 && m <= 12 && d >= 1 && d <= 31) return new Date(y, m - 1, d);
+      }
+      // ISO YYYY-MM-DD, com ou sem horário.
+      const iso = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (iso) {
+        const y = Number(iso[1]), m = Number(iso[2]), d = Number(iso[3]);
+        if (y && m >= 1 && m <= 12 && d >= 1 && d <= 31) return new Date(y, m - 1, d);
+      }
+      // Fallback para strings reconhecidas pelo motor de datas.
+      const parsed = new Date(clean);
+      return !isNaN(parsed.getTime()) ? new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()) : null;
+    }
+
+    function normalizeDateForMonthlyChart(value) {
+      const parsed = parseDateBR(value);
+      return parsed ? `${String(parsed.getDate()).padStart(2,'0')}/${String(parsed.getMonth()+1).padStart(2,'0')}/${parsed.getFullYear()}` : String(value || '').trim();
     }
 
     function getCycleBucketForDate(dateObj) {
@@ -3118,7 +3141,7 @@
               status: String(item.status || item.Status || 'Em dia').trim() || 'Em dia',
               valoresAdicionais: parseCurrency(item.valoresAdicionais ?? item.valores ?? 0),
               cancelamento: String(item.cancelamento || item.Cancelamento || '-').trim() || '-',
-              dataInicio: String(item.dataInicio || item.inicio || '').trim()
+              dataInicio: normalizeDateForMonthlyChart(item.dataInicio ?? item.inicio ?? item.data ?? '')
             }));
 
           if (mapped.length > 0) {
