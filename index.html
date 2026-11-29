@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SGroup Ação" />
-  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="192x192" href="" />
-  <link id="dynamic-manifest" rel="manifest" href="" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+  <link id="dynamic-manifest" rel="manifest" href="./manifest.webmanifest" />
   <title>SGroup Nacional | Equipe de Ação</title>
   
   <!-- Tailwind CSS -->
@@ -2672,56 +2672,12 @@
     async function registerNotificationServiceWorker() {
       if (!('serviceWorker' in navigator)) return null;
       try {
-        const swCode = `
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('push', (event) => {
-            let data = { title: 'SGroup Nacional', body: 'Nova atualização na Equipe de Ação.' };
-            try {
-              if (event.data) data = event.data.json();
-            } catch (e) {
-              if (event.data) data.body = event.data.text();
-            }
-            event.waitUntil(
-              self.registration.showNotification(data.title || 'SGroup Nacional', {
-                body: data.body || '',
-                tag: data.tag || 'sgroup-push',
-                renotify: true,
-                requireInteraction: true,
-                vibrate: [220, 100, 220, 100, 280],
-                data: { url: data.url || './' }
-              })
-            );
-          });
-          self.addEventListener('notificationclick', (event) => {
-            event.notification.close();
-            event.waitUntil(
-              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-                for (const client of clientList) {
-                  if ('focus' in client) return client.focus();
-                }
-                if (self.clients.openWindow) return self.clients.openWindow('./');
-              })
-            );
-          });
-        `;
-        const dataUri = 'data:application/javascript;base64,' + btoa(unescape(encodeURIComponent(swCode)));
-        const reg = await navigator.serviceWorker.register(dataUri);
+        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         serviceWorkerRegistration = reg;
         return reg;
       } catch (err) {
-        try {
-          const blob = new Blob([`self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(c=>c[0]?c[0].focus():self.clients.openWindow('./')));});`], { type: 'application/javascript' });
-          const reg = await navigator.serviceWorker.register(URL.createObjectURL(blob));
-          serviceWorkerRegistration = reg;
-          return reg;
-        } catch (e2) {
-          return null;
-        }
+        console.warn('Service Worker não registrado:', err);
+        return null;
       }
     }
 
@@ -2973,44 +2929,15 @@
       try {
         const icon192 = await generateBrandCoverDataUrl(192);
         const icon512 = await generateBrandCoverDataUrl(512);
-        if (!icon192 || !icon512) return;
-
         const faviconEl = document.getElementById('dynamic-favicon');
         const appleIconEl = document.getElementById('dynamic-apple-icon');
         const coverImgEl = document.getElementById('cover-preview-img');
+        if (faviconEl) faviconEl.href = './icons/icon-192.png';
+        if (appleIconEl) appleIconEl.href = './icons/icon-192.png';
+        if (coverImgEl && icon512) coverImgEl.src = icon512;
+        // Manifest is static so Samsung Internet can reliably read it during installation.
         const manifestLinkEl = document.getElementById('dynamic-manifest');
-
-        if (faviconEl) faviconEl.href = icon192;
-        if (appleIconEl) appleIconEl.href = icon192;
-        if (coverImgEl) coverImgEl.src = icon512;
-
-        const manifestData = {
-          name: 'SGroup Nacional - Equipe de Ação',
-          short_name: 'SGroup Ação',
-          description: 'Acompanhamento, calendário de vencimentos e integração com Google Sheets da Equipe de Ação.',
-          start_url: './',
-          display: 'standalone',
-          background_color: '#050A14',
-          theme_color: '#050A14',
-          icons: [
-            {
-              src: icon192,
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any maskable'
-            },
-            {
-              src: icon512,
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any maskable'
-            }
-          ]
-        };
-
-        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(blob);
-        if (manifestLinkEl) manifestLinkEl.href = manifestUrl;
+        if (manifestLinkEl) manifestLinkEl.href = './manifest.webmanifest';
       } catch (err) {
         console.warn('Falha ao configurar capa PWA:', err);
       }
