@@ -2674,13 +2674,15 @@
       if (!('serviceWorker' in navigator)) throw new Error('Este navegador não oferece Service Worker.');
       if (!location.protocol.startsWith('https') && location.hostname !== 'localhost') throw new Error('Notificações exigem HTTPS.');
       try {
-        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-        serviceWorkerRegistration = reg;
-        await navigator.serviceWorker.ready;
-        return reg;
+        await navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' });
+        // Use a registration returned by READY, which is active (not merely installing).
+        const readyReg = await navigator.serviceWorker.ready;
+        if (!readyReg || !readyReg.active) throw new Error('Service Worker ainda não está ativo. Recarregue a página e tente novamente.');
+        serviceWorkerRegistration = readyReg;
+        return readyReg;
       } catch (err) {
         console.error('Falha ao registrar Service Worker:', err);
-        throw new Error('Não foi possível registrar sw.js: ' + (err.message || err));
+        throw new Error('Não foi possível ativar sw.js: ' + (err.message || err));
       }
     }
 
@@ -2784,53 +2786,41 @@
       const statusEl = document.getElementById('cfg-perm-badge');
       const diagnosticEl = document.getElementById('notif-diagnostic');
       const report = (msg) => { if (diagnosticEl) diagnosticEl.textContent = 'Diagnóstico: ' + msg; };
-      const ua = navigator.userAgent || '';
-      const isSamsung = /SamsungBrowser/i.test(ua);
-      report(isSamsung ? 'Samsung Internet detectado. Iniciando teste...' : 'Navegador detectado. Iniciando teste...');
+      const isSamsung = /SamsungBrowser/i.test(navigator.userAgent || '');
+      report(isSamsung ? 'Samsung Internet detectado. Teste de exibição iniciado.' : 'Teste de exibição iniciado.');
       try {
-        if (!window.isSecureContext && location.hostname !== 'localhost') throw new Error('Contexto inseguro: abra pelo endereço HTTPS do GitHub Pages.');
-        if (!('Notification' in window)) throw new Error('API de notificações indisponível neste navegador.');
-        if (!('serviceWorker' in navigator)) throw new Error('Service Worker indisponível neste navegador.');
-
-        // Solicitação de permissão precisa ocorrer diretamente durante o toque do usuário.
+        if (!window.isSecureContext && location.hostname !== 'localhost') throw new Error('Contexto inseguro: use o endereço HTTPS do GitHub Pages.');
+        if (!('Notification' in window)) throw new Error('API de notificações indisponível.');
+        if (!('serviceWorker' in navigator)) throw new Error('Service Worker indisponível.');
         let permission = Notification.permission;
         if (permission === 'default') {
           report('Solicitando autorização ao navegador...');
-          permission = await new Promise((resolve, reject) => {
-            let settled = false;
-            const finish = (v) => { if (!settled) { settled = true; resolve(v); } };
-            try {
-              const result = Notification.requestPermission(finish);
-              if (result && typeof result.then === 'function') result.then(finish).catch(reject);
-              else if (Notification.permission !== 'default') finish(Notification.permission);
-            } catch (e) { reject(e); }
-          });
+          permission = await Notification.requestPermission();
         }
-        if (permission !== 'granted') {
-          const msg = permission === 'denied' ? 'Permissão bloqueada. Libere notificações nas configurações do Samsung Internet.' : 'O navegador não concluiu a solicitação de permissão.';
-          report(msg);
-          throw new Error(msg);
-        }
-
-        report('Permissão concedida. Registrando Service Worker...');
+        if (permission !== 'granted') throw new Error(permission === 'denied' ? 'Permissão bloqueada nas configurações do navegador.' : 'Permissão não concedida.');
+        report('Autorização concedida. Aguardando Service Worker ativo...');
         const reg = await registerNotificationServiceWorker();
-        if (!reg || typeof reg.showNotification !== 'function') throw new Error('Service Worker registrado, mas showNotification não está disponível.');
-        report('Service Worker ativo. Enviando notificação de teste...');
-        await reg.showNotification('SGroup Nacional • Teste de Notificação', {
-          body: 'Teste concluído! Este aparelho autorizou notificações do SGroup-Ação.',
-          icon: './icon-192.png', badge: './icon-192.png', tag: 'sgroup-test-notif-' + Date.now(),
-          renotify: true, data: { url: './' }
+        report('Service Worker ativo. Chamando exibição local...');
+        const testTag = 'sgroup-test-' + Date.now();
+        await reg.showNotification('SGroup Nacional • Teste', {
+          body: 'Se esta mensagem apareceu na barra do celular, a exibição local está funcionando.',
+          icon: './icon-192.png', badge: './icon-192.png', tag: testTag,
+          renotify: true, requireInteraction: true, vibrate: [200, 100, 200],
+          data: { url: './' }
         });
+        // Check that the notification was created by the registration; do not falsely report delivery if absent.
+        const shown = await reg.getNotifications({ tag: testTag });
+        if (!shown || shown.length === 0) throw new Error('showNotification terminou, mas não foi possível confirmar a notificação criada. Confira as notificações do Samsung Internet e tente novamente.');
         updateNotificationPermissionUI();
-        showToast('Permissão concedida e notificação de teste enviada.', 'success');
-        if (statusEl) statusEl.textContent = 'Permissão Concedida';
-        report('Sucesso: permissão concedida e notificação de teste enviada.');
+        if (statusEl) statusEl.textContent = 'Permissão Concedida • Teste criado';
+        report('Notificação local criada e confirmada pelo Service Worker. Confira a barra de notificações do Android.');
+        showToast('Notificação de teste criada. Confira a barra do celular.', 'success');
         connectPushStreamListener();
       } catch (err) {
         updateNotificationPermissionUI();
         const message = err && (err.message || String(err));
         report('Falha: ' + message);
-        showToast('Notificação: ' + message, 'error');
+        showToast('Teste de notificação: ' + message, 'error');
         if (statusEl) statusEl.textContent = 'Erro: ' + message;
         console.error('Diagnóstico de notificação:', err);
       }
