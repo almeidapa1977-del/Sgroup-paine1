@@ -1,0 +1,3554 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050A14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SGroup Ação" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="192x192" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <title>SGroup Nacional | Equipe de Ação</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js para Gráficos Analíticos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            sgroup: {
+              dark: '#050A14',
+              navy: '#0B2545',
+              royal: '#13315C',
+              blue: '#1D4ED8',
+              gold: '#D4AF37',
+              goldLight: '#F3D06B',
+              goldDark: '#997A15',
+            }
+          },
+          boxShadow: {
+            'gold': '0 4px 20px -2px rgba(212, 175, 55, 0.25)',
+            'gold-lg': '0 10px 30px -5px rgba(212, 175, 55, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos customizados para identidade SGroup Nacional */
+    body {
+      background-color: #050A14;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Gradiente metálico dourado */
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 50%, #AA8214 100%);
+    }
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F8E29C 0%, #D4AF37 55%, #B88E1A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(19, 49, 92, 0.45) 0%, rgba(11, 37, 69, 0.65) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .glass-panel {
+      background: rgba(10, 20, 38, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050A14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A6E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Animações suaves de transição entre abas */
+    .tab-section {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pb-safe {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-sgroup-gold selection:text-sgroup-dark">
+
+  <!-- ===================================================================== -->
+  <!-- SIDEBAR DESKTOP / NOTEBOOK (Visível em lg: e acima)                   -->
+  <!-- ===================================================================== -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-[#071122] border-r border-sgroup-gold/20 z-40">
+    <div class="p-6 border-b border-white/10 flex flex-col items-center justify-center bg-black/40">
+      <div class="flex items-center gap-3 w-full justify-center">
+        <!-- Emblema SVG Fiel ao Logotipo SGroup Nacional -->
+        <svg class="w-14 h-14 shrink-0 drop-shadow-[0_4px_12px_rgba(212,175,55,0.4)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldRing" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF0B3"/>
+              <stop offset="30%" stop-color="#D4AF37"/>
+              <stop offset="70%" stop-color="#8C680B"/>
+              <stop offset="100%" stop-color="#F3D06B"/>
+            </linearGradient>
+            <radialGradient id="blueCore" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#1E78D6"/>
+              <stop offset="65%" stop-color="#0A3B7A"/>
+              <stop offset="100%" stop-color="#041A3B"/>
+            </radialGradient>
+            <linearGradient id="goldLetter" x1="25" y1="20" x2="95" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF3C4"/>
+              <stop offset="35%" stop-color="#E5BE46"/>
+              <stop offset="70%" stop-color="#A37A10"/>
+              <stop offset="100%" stop-color="#F7DC79"/>
+            </linearGradient>
+            <filter id="emboss" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.75"/>
+            </filter>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="url(#goldRing)"/>
+          <circle cx="60" cy="60" r="49" fill="#03152E"/>
+          <circle cx="60" cy="60" r="46" fill="url(#blueCore)"/>
+          <path d="M22 45C32 22 88 22 98 45C82 32 38 32 22 45Z" fill="white" fill-opacity="0.16"/>
+          <path filter="url(#emboss)" d="M84 39C81 30 71 25 58 25C41 25 30 34 30 46C30 59 42 63 59 66C70 68 74 71 74 76C74 82 67 85 58 85C47 85 40 80 38 72L26 76C29 89 41 96 58 96C77 96 89 87 89 74C89 60 77 55 60 52C49 50 44 48 44 43C44 38 50 35 58 35C66 35 71 38 73 43L84 39Z" fill="url(#goldLetter)" stroke="#FFF5CC" stroke-width="1"/>
+          <circle cx="93" cy="54" r="4.5" stroke="#D4AF37" stroke-width="1"/>
+          <text x="93" y="56.5" text-anchor="middle" fill="#D4AF37" font-size="6" font-weight="bold" font-family="Arial">R</text>
+        </svg>
+
+        <div class="flex flex-col">
+          <span class="font-display font-black text-2xl tracking-wider text-white leading-none">SGROUP</span>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="h-[1.5px] flex-1 bg-white/80"></span>
+            <span class="font-display font-bold text-[10px] tracking-[0.28em] text-white uppercase">NACIONAL</span>
+            <span class="h-[1.5px] flex-1 bg-white/80"></span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 w-full py-1.5 px-3 rounded-full bg-sgroup-navy/90 border border-sgroup-gold/30 text-center">
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-sgroup-goldLight">
+          <i class="fa-solid fa-shield-halved mr-1.5"></i>Equipe de Ação
+        </span>
+      </div>
+    </div>
+
+    <!-- Menu de Navegação Desktop -->
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">Navegação Principal</p>
+      
+      <button onclick="switchTab('dashboard')" id="nav-desk-dashboard" class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-sm transition-all bg-gold-gradient text-sgroup-dark font-bold shadow-gold">
+        <i class="fa-solid fa-chart-pie w-5 text-center text-base"></i>
+        <span>Painel de Acompanhamento</span>
+      </button>
+
+      <button onclick="switchTab('calendario')" id="nav-desk-calendario" class="nav-btn-desk w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+        <div class="flex items-center gap-3.5">
+          <i class="fa-solid fa-calendar-day w-5 text-center text-base text-amber-400"></i>
+          <span>Calendário & Boletos</span>
+        </div>
+        <span id="badge-desk-alerta" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white animate-pulse">0</span>
+      </button>
+
+      <button onclick="switchTab('cadastro')" id="nav-desk-cadastro" class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+        <i class="fa-solid fa-user-plus w-5 text-center text-base text-sgroup-gold"></i>
+        <span>Novo Preenchimento</span>
+      </button>
+
+      <button onclick="switchTab('planilha')" id="nav-desk-planilha" class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+        <i class="fa-solid fa-table w-5 text-center text-base text-emerald-400"></i>
+        <span>Planilha Google Sheets</span>
+      </button>
+
+      <button onclick="switchTab('configuracoes')" id="nav-desk-configuracoes" class="nav-btn-desk w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+        <i class="fa-solid fa-gear w-5 text-center text-base text-sky-400"></i>
+        <span>Configurações & Alertas</span>
+      </button>
+    </nav>
+
+    <!-- Status de Sincronização na Sidebar -->
+    <div class="p-4 m-4 rounded-xl bg-sgroup-navy/50 border border-white/10">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-xs font-semibold text-slate-300">Status Planilha</span>
+        <span id="sidebar-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Conectado
+        </span>
+      </div>
+      <p id="sidebar-last-sync" class="text-[11px] text-slate-400 leading-relaxed">
+        Sincronizado com Equipe de Ação.
+      </p>
+      <div class="mt-3 grid grid-cols-2 gap-1.5">
+        <button onclick="syncFromGoogleSheets(false)" class="py-2 px-2 rounded-lg bg-sgroup-gold/20 hover:bg-sgroup-gold/30 border border-sgroup-gold/40 text-[11px] font-bold text-sgroup-goldLight transition flex items-center justify-center gap-1">
+          <i class="fa-solid fa-arrows-rotate"></i> Puxar
+        </button>
+        <a href="https://docs.google.com/spreadsheets/d/1GonNVibeHrTyNzczGQ9pCpCNVwSArrxoRnbxbZDRfVY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="py-2 px-2 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-semibold text-white transition flex items-center justify-center gap-1">
+          <i class="fa-solid fa-arrow-up-right-from-square text-sgroup-gold"></i> Abrir
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER MOBILE & TABLET (Visível abaixo de lg:)                        -->
+  <!-- ===================================================================== -->
+  <header class="lg:hidden sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-sgroup-gold/30 px-4 py-3 flex items-center justify-between shadow-lg">
+    <div class="flex items-center gap-2.5">
+      <svg class="w-10 h-10 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="56" fill="url(#goldRing)"/>
+        <circle cx="60" cy="60" r="49" fill="#03152E"/>
+        <circle cx="60" cy="60" r="46" fill="url(#blueCore)"/>
+        <path d="M84 39C81 30 71 25 58 25C41 25 30 34 30 46C30 59 42 63 59 66C70 68 74 71 74 76C74 82 67 85 58 85C47 85 40 80 38 72L26 76C29 89 41 96 58 96C77 96 89 87 89 74C89 60 77 55 60 52C49 50 44 48 44 43C44 38 50 35 58 35C66 35 71 38 73 43L84 39Z" fill="url(#goldLetter)" stroke="#FFF5CC" stroke-width="1"/>
+      </svg>
+      <div>
+        <div class="font-display font-black text-lg tracking-wider text-white leading-none">SGROUP</div>
+        <div class="flex items-center gap-1 mt-0.5">
+          <span class="h-[1px] w-3 bg-white/80"></span>
+          <span class="font-display font-bold text-[8px] tracking-[0.25em] text-white">NACIONAL</span>
+          <span class="h-[1px] w-3 bg-white/80"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="btn-mob-notifications" onclick="switchTab('configuracoes')" title="Configurações e Notificações" class="p-2.5 rounded-xl bg-white/10 text-amber-300 text-xs active:scale-95 transition">
+        <i id="notif-mob-icon" class="fa-solid fa-bell"></i>
+      </button>
+      <button onclick="syncFromGoogleSheets(false)" title="Sincronizar Planilha" class="p-2.5 rounded-xl bg-white/10 text-sgroup-goldLight text-xs active:scale-95 transition">
+        <i class="fa-solid fa-arrows-rotate"></i>
+      </button>
+      <button onclick="prepareNewCadastro()" class="p-2.5 rounded-xl bg-gold-gradient text-sgroup-dark font-bold text-xs shadow-gold active:scale-95 transition flex items-center gap-1.5">
+        <i class="fa-solid fa-plus"></i>
+        <span>Novo</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL                                                    -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 lg:pl-72 pb-24 lg:pb-10">
+    
+    <!-- Barra Superior Contextual (Tablet/Desktop) -->
+    <div class="hidden sm:flex items-center justify-between px-6 lg:px-8 py-4 border-b border-white/10 bg-[#071122]/60">
+      <div>
+        <h1 id="page-header-title" class="text-xl font-bold text-white tracking-tight">Painel de Acompanhamento</h1>
+        <p id="page-header-subtitle" class="text-xs text-slate-400">Gestão em tempo real da Equipe de Ação • SGroup Nacional</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="btn-toggle-notifications" onclick="switchTab('configuracoes')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-sgroup-gold/30 text-xs font-semibold text-sgroup-goldLight flex items-center gap-2 transition">
+          <i id="notif-status-icon" class="fa-solid fa-bell-slash text-amber-400"></i>
+          <span id="notif-status-label">Configurar Alertas</span>
+        </button>
+        <button onclick="syncFromGoogleSheets(false)" class="px-3.5 py-2 rounded-xl bg-sgroup-navy hover:bg-blue-900 border border-sgroup-gold/30 text-xs font-semibold text-sgroup-goldLight flex items-center gap-2 transition">
+          <i class="fa-solid fa-arrows-rotate"></i> Sincronizar Planilha
+        </button>
+        <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-2 transition">
+          <i class="fa-solid fa-file-csv text-emerald-400"></i> Exportar CSV
+        </button>
+        <button onclick="prepareNewCadastro()" class="px-4 py-2 rounded-xl bg-gold-gradient hover:brightness-110 text-sgroup-dark text-xs font-bold flex items-center gap-2 shadow-gold transition">
+          <i class="fa-solid fa-user-plus"></i> Novo Preenchimento
+        </button>
+      </div>
+    </div>
+
+    <!-- Container Central -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+      <!-- ================================================================= -->
+      <!-- BANNER AUTOMÁTICO: AVISO 1 DIA ANTES DO VENCIMENTO                -->
+      <!-- ================================================================= -->
+      <div id="global-due-alert-banner" class="hidden mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-sgroup-navy to-rose-500/20 border border-amber-400/50 shadow-gold flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-xl shrink-0 animate-bounce">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-amber-400 text-sgroup-dark text-[10px] font-extrabold uppercase">Lembrete Preventivo</span>
+              <span id="banner-tomorrow-label" class="text-xs font-bold text-amber-300">Vencimento Amanhã</span>
+            </div>
+            <h3 id="banner-alert-title" class="text-sm sm:text-base font-extrabold text-white mt-0.5">0 associados vencendo amanhã!</h3>
+            <p class="text-xs text-slate-300">Envie os boletos hoje pelo WhatsApp para evitar inadimplência.</p>
+          </div>
+        </div>
+        <button onclick="switchTab('calendario')" class="px-4 py-2.5 rounded-xl bg-gold-gradient text-sgroup-dark font-extrabold text-xs shadow-gold whitespace-nowrap shrink-0">
+          Ver Boletos de Amanhã
+        </button>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- ABA 1: PAINEL DE ACOMPANHAMENTO (DASHBOARD)                       -->
+      <!-- ================================================================= -->
+      <section id="tab-dashboard" class="tab-section space-y-6">
+        
+        <!-- Grade de KPIs Espelhando Exatamente o Painel da Planilha -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-7 gap-3 sm:gap-4">
+          
+          <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Total Associados</span>
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                <i class="fa-solid fa-users text-sm"></i>
+              </div>
+            </div>
+            <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+            <p class="text-[11px] text-slate-400 mt-1">Associados ativos</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Em Dia</span>
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <i class="fa-solid fa-circle-check text-sm"></i>
+              </div>
+            </div>
+            <div id="kpi-em-dia" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
+            <p class="text-[11px] text-slate-400 mt-1">Situação regular</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-rose-300">Inadimplentes</span>
+              <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+              </div>
+            </div>
+            <div id="kpi-inadimplentes" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0</div>
+            <p class="text-[11px] text-slate-400 mt-1">Pendência financeira</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Revistoria</span>
+              <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                <i class="fa-solid fa-car-burst text-sm"></i>
+              </div>
+            </div>
+            <div id="kpi-revistoria" class="text-2xl sm:text-3xl font-extrabold text-amber-400">0</div>
+            <p class="text-[11px] text-slate-400 mt-1">Inspeção pendente</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 relative overflow-hidden col-span-2 sm:col-span-1 border-sgroup-gold/40">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-sgroup-goldLight">Valores Adicionais</span>
+              <div class="w-8 h-8 rounded-lg bg-sgroup-gold/20 text-sgroup-gold flex items-center justify-center">
+                <i class="fa-solid fa-sack-dollar text-sm"></i>
+              </div>
+            </div>
+            <div id="kpi-valores" class="text-xl sm:text-2xl font-extrabold text-gold-gradient">R$ 0,00</div>
+            <p class="text-[11px] text-slate-400 mt-1">Total acumulado</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cancelados</span>
+              <div class="w-8 h-8 rounded-lg bg-slate-500/20 text-slate-400 flex items-center justify-center">
+                <i class="fa-solid fa-ban text-sm"></i>
+              </div>
+            </div>
+            <div id="kpi-cancelados" class="text-2xl sm:text-3xl font-extrabold text-slate-300">0</div>
+            <p class="text-[11px] text-slate-400 mt-1">Associados cancelados</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Contratos Feitos</span>
+              <div class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                <i class="fa-solid fa-file-signature text-sm"></i>
+              </div>
+            </div>
+            <div id="kpi-contratos" class="text-2xl sm:text-3xl font-extrabold text-sky-400">0</div>
+            <p class="text-[11px] text-slate-400 mt-1">Contratos iniciados</p>
+          </div>
+
+        </div>
+
+        <!-- Grade de Gráficos Restaurada (Situação da Carteira, Ciclo de Vencimentos e Produção por Consultor) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+          
+          <!-- Gráfico 1: Situação da Carteira -->
+          <div class="glass-panel rounded-2xl p-5 border border-white/10 flex flex-col justify-between space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-white">Situação da Carteira</h3>
+                <p class="text-xs text-slate-400">Distribuição por status atual</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-sgroup-gold/15 border border-sgroup-gold/30 text-[11px] font-bold text-sgroup-goldLight">Tempo Real</span>
+            </div>
+            <div class="relative h-52 w-full flex items-center justify-center">
+              <canvas id="statusChart"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-300">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#10B981]"></span>Em dia</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#F43F5E]"></span>Inadimplentes</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#F59E0B]"></span>Revistoria</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#64748B]"></span>Cancelados</span>
+            </div>
+          </div>
+
+          <!-- Gráfico 2: Ciclo de Vencimentos -->
+          <div class="glass-panel rounded-2xl p-5 border border-white/10 flex flex-col justify-between space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-white">Ciclo de Vencimentos</h3>
+                <p class="text-xs text-slate-400">Associados por dia de vencimento</p>
+              </div>
+              <div class="w-8 h-8 rounded-lg bg-sgroup-gold/15 text-sgroup-gold flex items-center justify-center">
+                <i class="fa-regular fa-calendar-check text-sm"></i>
+              </div>
+            </div>
+            <div class="relative h-56 w-full">
+              <canvas id="vencimentoChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Card 3: Produção por Consultor -->
+          <div class="glass-panel rounded-2xl p-5 border border-white/10 flex flex-col justify-between space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-white">Produção por Consultor</h3>
+                <p class="text-xs text-slate-400">Contratos registrados na equipe</p>
+              </div>
+              <div class="w-8 h-8 rounded-lg bg-sgroup-gold/15 text-sgroup-gold flex items-center justify-center">
+                <i class="fa-solid fa-trophy text-sm"></i>
+              </div>
+            </div>
+            <div id="consultor-ranking-list" class="space-y-3 flex-1 flex flex-col justify-center">
+              <!-- Preenchido via JavaScript -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Gráfico de Evolução Mensal (Ciclo Dia 26 a Dia 25) com Data e Ano -->
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-sgroup-gold/30 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base sm:text-lg font-extrabold text-white">Evolução Mensal de Contratos</h3>
+                <span class="px-2.5 py-0.5 rounded-lg bg-sgroup-gold/20 text-sgroup-goldLight text-[11px] font-extrabold border border-sgroup-gold/30">Ciclo 26 → 25</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Contabilização mês a mês com datas e anos completos de fechamento (26 de um mês a 25 do mês seguinte).</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold text-sgroup-goldLight bg-sgroup-dark/80 px-3 py-2 rounded-xl border border-white/10">
+              <i class="fa-solid fa-chart-column text-sgroup-gold"></i>
+              <span id="cycle-highlight-badge">Fechamento 26/10/2026 a 25/11/2026</span>
+            </div>
+          </div>
+
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="monthlyCycleChart"></canvas>
+          </div>
+
+          <!-- Resumo Comparativo Mês a Mês com Datas e Anos Indicados -->
+          <div id="monthly-evolution-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/10">
+            <!-- Preenchido via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Barra de Busca e Filtros de Acompanhamento -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-sgroup-gold"></i>
+                Acompanhamento & Edição de Associados
+              </h2>
+              <p class="text-xs text-slate-400">Toque no status para alternar rapidamente ou clique em Editar para alterar qualquer dado.</p>
+            </div>
+
+            <div class="relative w-full md:w-80">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="text" id="search-input" oninput="renderAssociados()" placeholder="Buscar associado, telefone ou consultor..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-sgroup-dark/90 border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm text-white placeholder-slate-500 transition" />
+            </div>
+          </div>
+
+          <!-- Filtros Rápidos -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+            <div class="flex flex-wrap items-center gap-1.5" id="status-filter-group">
+              <button onclick="setStatusFilter('TODOS')" data-filter="TODOS" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-gradient text-sgroup-dark transition">Todos</button>
+              <button onclick="setStatusFilter('Em dia')" data-filter="Em dia" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Em dia</button>
+              <button onclick="setStatusFilter('Inadimplente')" data-filter="Inadimplente" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Inadimplentes</button>
+              <button onclick="setStatusFilter('Revistoria')" data-filter="Revistoria" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Revistoria</button>
+              <button onclick="setStatusFilter('Cancelado')" data-filter="Cancelado" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition">Cancelados</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="vencimento-filter" class="text-xs text-slate-400 font-medium">Vencimento:</label>
+              <select id="vencimento-filter" onchange="renderAssociados()" class="px-3 py-1.5 rounded-lg bg-sgroup-dark border border-white/15 text-xs font-semibold text-white focus:border-sgroup-gold focus:outline-none">
+                <option value="TODOS">Todos os dias</option>
+                <option value="5">Dia 5</option>
+                <option value="10">Dia 10</option>
+                <option value="15">Dia 15</option>
+                <option value="20">Dia 20</option>
+                <option value="25">Dia 25</option>
+                <option value="30">Dia 30</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- VISUALIZAÇÃO DESKTOP/TABLET: Tabela Responsiva -->
+          <div class="hidden md:block overflow-x-auto rounded-xl border border-white/10">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-sgroup-navy/80 text-[11px] uppercase tracking-wider text-sgroup-goldLight border-b border-white/10">
+                  <th class="py-3.5 px-4 font-bold">Associado</th>
+                  <th class="py-3.5 px-4 font-bold">Consultor</th>
+                  <th class="py-3.5 px-4 font-bold">Contato</th>
+                  <th class="py-3.5 px-4 font-bold text-center">Venc.</th>
+                  <th class="py-3.5 px-4 font-bold text-center">Status (1 Clique)</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Val. Adicional</th>
+                  <th class="py-3.5 px-4 font-bold text-center">Início</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Editar / Ações</th>
+                </tr>
+              </thead>
+              <tbody id="associados-table-body" class="divide-y divide-white/5 text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- VISUALIZAÇÃO MOBILE: Cards Adaptativos -->
+          <div id="associados-mobile-cards" class="md:hidden space-y-3"></div>
+
+          <!-- Mensagem de Lista Vazia -->
+          <div id="empty-state" class="hidden py-12 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-white/5 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h4 class="text-sm font-bold text-white">Nenhum registro encontrado</h4>
+            <p class="text-xs text-slate-400 mt-1">Tente limpar os filtros ou cadastre um novo associado.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 2: CALENDÁRIO & ALERTAS 1 DIA ANTES DO VENCIMENTO             -->
+      <!-- ================================================================= -->
+      <section id="tab-calendario" class="tab-section hidden space-y-6">
+        
+        <div class="glass-panel rounded-2xl p-5 border border-sgroup-gold/25 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sgroup-gold">Controle Preventivo de Cobrança</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Calendário de Vencimentos & Envio de Boletos</h2>
+            <p class="text-xs text-slate-400 mt-0.5">O sistema identifica automaticamente os associados <strong>1 dia antes</strong> do vencimento.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 bg-sgroup-dark/90 p-3 rounded-xl border border-white/10">
+            <label for="calendar-consultor-filter" class="text-xs font-semibold text-slate-300">
+              <i class="fa-solid fa-user-tie text-sgroup-gold mr-1"></i> Consultor:
+            </label>
+            <select id="calendar-consultor-filter" onchange="renderCalendarModule()" class="px-3 py-1.5 rounded-lg bg-[#0B2545] border border-sgroup-gold/30 text-xs font-bold text-white focus:outline-none">
+              <option value="TODOS">Todos os Consultores</option>
+            </select>
+            <label for="calendar-ref-date" class="text-xs font-semibold text-slate-300">
+              <i class="fa-regular fa-calendar text-sgroup-gold mr-1"></i> Data Base (Hoje/Futura):
+            </label>
+            <input type="date" id="calendar-ref-date" onchange="handleRefDateChange()" class="px-3 py-1.5 rounded-lg bg-[#0B2545] border border-sgroup-gold/30 text-xs font-bold text-white focus:outline-none" />
+            <button onclick="resetRefDateToToday()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 transition">
+              Hoje Real
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-2 border-amber-400/50 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-sgroup-dark">AÇÃO RECOMENDADA HOJE</span>
+                <span id="tomorrow-count-pill" class="text-xs font-bold text-amber-300">0 clientes</span>
+              </div>
+              <h3 id="tomorrow-subtitle" class="text-base sm:text-lg font-extrabold text-white mt-1">Clientes vencendo amanhã:</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="selectCalendarDay(5)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sgroup-gold/20 border border-white/10 text-xs font-bold text-sgroup-goldLight">Dia 5</button>
+              <button onclick="selectCalendarDay(10)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sgroup-gold/20 border border-white/10 text-xs font-bold text-sgroup-goldLight">Dia 10</button>
+              <button onclick="selectCalendarDay(15)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sgroup-gold/20 border border-white/10 text-xs font-bold text-sgroup-goldLight">Dia 15</button>
+              <button onclick="selectCalendarDay(20)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sgroup-gold/20 border border-white/10 text-xs font-bold text-sgroup-goldLight">Dia 20</button>
+              <button onclick="selectCalendarDay(25)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sgroup-gold/20 border border-white/10 text-xs font-bold text-sgroup-goldLight">Dia 25</button>
+              <button onclick="selectCalendarDay(30)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sgroup-gold/20 border border-white/10 text-xs font-bold text-sgroup-goldLight">Dia 30</button>
+            </div>
+          </div>
+
+          <div id="tomorrow-clients-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 glass-panel rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="calendar-month-title" class="text-base font-extrabold text-white capitalize">Mês / Ano</h3>
+              <div class="flex items-center gap-1.5">
+                <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"><i class="fa-solid fa-chevron-left"></i></button>
+                <button onclick="changeCalendarMonth(1)" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slate-400 pb-1">
+              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div id="calendar-grid-days" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <div class="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-sgroup-gold">Consulta por Data</span>
+                <h3 id="selected-day-title" class="text-sm font-extrabold text-white">Vencimento Dia 15</h3>
+              </div>
+              <span id="selected-day-count" class="px-2.5 py-1 rounded-lg bg-sgroup-navy text-xs font-bold text-sgroup-goldLight">0 clientes</span>
+            </div>
+            <div id="selected-day-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 3: NOVO PREENCHIMENTO / EDIÇÃO (FORMULÁRIO DE CAMPO)          -->
+      <!-- ================================================================= -->
+      <section id="tab-cadastro" class="tab-section hidden space-y-6">
+        <div class="max-w-3xl mx-auto">
+          <div class="glass-panel rounded-2xl p-5 sm:p-8 border border-sgroup-gold/25 shadow-2xl">
+            
+            <div class="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+              <div>
+                <span id="form-mode-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-sgroup-gold mb-1">
+                  <i class="fa-solid fa-pen-to-square"></i> Registro Equipe de Ação
+                </span>
+                <h2 id="form-mode-title" class="text-xl sm:text-2xl font-extrabold text-white">Novo Preenchimento de Associado</h2>
+                <p id="form-mode-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">Preencha os campos abaixo para gravar na planilha oficial.</p>
+              </div>
+              <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-gold-gradient text-sgroup-dark items-center justify-center text-xl font-bold shadow-gold shrink-0">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+            </div>
+
+            <form id="cadastro-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+              <input type="hidden" id="form-edit-id" value="" />
+              <input type="hidden" id="form-sheet-row" value="" />
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="input-consultor" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Consultor Responsável <span class="text-rose-400">*</span>
+                  </label>
+                  <div class="relative">
+                    <i class="fa-solid fa-user-tie absolute left-3.5 top-1/2 -translate-y-1/2 text-sgroup-gold text-sm"></i>
+                    <input type="text" id="input-consultor" oninput="updateLiveFormAutomation()" list="consultores-list" required value="IVANILDO ALMEIDA" placeholder="Nome do consultor" class="w-full pl-10 pr-4 py-3 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm text-white uppercase font-medium" />
+                    <datalist id="consultores-list">
+                      <option value="IVANILDO ALMEIDA">
+                      <option value="ALEXANDRE ALENCAR">
+                      <option value="FELIPE SOUSA SANTOS">
+                      <option value="PAULO VITOR">
+                      <option value="NICOLAS FERREIRA">
+                      <option value="JONAS ANTHONY">
+                    </datalist>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-associado" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Nome Completo do Associado <span class="text-rose-400">*</span>
+                  </label>
+                  <div class="relative">
+                    <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="input-associado" oninput="updateLiveFormAutomation()" required placeholder="Ex: João da Silva Santos" class="w-full pl-10 pr-4 py-3 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm text-white" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div>
+                  <label for="input-contato" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Número de Contato <span class="text-rose-400">*</span>
+                  </label>
+                  <div class="relative">
+                    <i class="fa-brands fa-whatsapp absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 text-base"></i>
+                    <input type="tel" id="input-contato" oninput="maskPhone(this); updateLiveFormAutomation()" required placeholder="(85) 99999-9999" maxlength="15" class="w-full pl-10 pr-4 py-3 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm text-white" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Dia de Vencimento <span class="text-rose-400">*</span>
+                  </label>
+                  <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                    <button type="button" onclick="selectVencimento('5')" class="venc-btn py-2.5 rounded-xl border border-white/15 bg-sgroup-dark text-xs font-bold text-slate-300 hover:border-sgroup-gold transition">5</button>
+                    <button type="button" onclick="selectVencimento('10')" class="venc-btn py-2.5 rounded-xl border border-white/15 bg-sgroup-dark text-xs font-bold text-slate-300 hover:border-sgroup-gold transition">10</button>
+                    <button type="button" onclick="selectVencimento('15')" class="venc-btn active py-2.5 rounded-xl border border-sgroup-gold bg-sgroup-gold/20 text-xs font-extrabold text-sgroup-goldLight transition">15</button>
+                    <button type="button" onclick="selectVencimento('20')" class="venc-btn py-2.5 rounded-xl border border-white/15 bg-sgroup-dark text-xs font-bold text-slate-300 hover:border-sgroup-gold transition">20</button>
+                    <button type="button" onclick="selectVencimento('25')" class="venc-btn py-2.5 rounded-xl border border-white/15 bg-sgroup-dark text-xs font-bold text-slate-300 hover:border-sgroup-gold transition">25</button>
+                    <button type="button" onclick="selectVencimento('30')" class="venc-btn py-2.5 rounded-xl border border-white/15 bg-sgroup-dark text-xs font-bold text-slate-300 hover:border-sgroup-gold transition">30</button>
+                  </div>
+                  <input type="hidden" id="input-vencimento" value="15" />
+                </div>
+
+                <div>
+                  <label for="input-inicio" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Data de Início <span class="text-rose-400">*</span>
+                  </label>
+                  <input type="date" id="input-inicio" onchange="updateLiveFormAutomation()" required class="w-full px-3.5 py-3 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm text-white" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div>
+                  <label for="input-status" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Status <span class="text-rose-400">*</span>
+                  </label>
+                  <select id="input-status" onchange="toggleCancelamentoField(); updateLiveFormAutomation()" class="w-full px-3.5 py-3 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm font-semibold text-white">
+                    <option value="Em dia">🟢 Em dia</option>
+                    <option value="Inadimplente">🔴 Inadimplente</option>
+                    <option value="Revistoria">🟡 Revistoria</option>
+                    <option value="Cancelado">⚫ Cancelado</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="input-valores" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Valores Adicionais (R$)
+                  </label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-sgroup-gold">R$</span>
+                    <input type="text" id="input-valores" inputmode="decimal" onfocus="clearDefaultCurrency(this)" oninput="maskCurrency(this); updateLiveFormAutomation()" onblur="finalizeCurrency(this); updateLiveFormAutomation()" placeholder="0,00" class="w-full pl-10 pr-4 py-3 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm font-semibold text-white" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-cancelamento" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                    Cancelamento (Data/Motivo)
+                  </label>
+                  <input type="text" id="input-cancelamento" oninput="updateLiveFormAutomation()" placeholder="Opcional (Ex: - )" class="w-full px-3.5 py-3 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-sm text-white" />
+                </div>
+              </div>
+
+              <!-- Preview Automatizado em Tempo Real -->
+              <div id="live-automation-preview" class="p-4 rounded-2xl bg-sgroup-navy/60 border border-sgroup-gold/35 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-sgroup-goldLight flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Preview Automatizado ao Digitar (Colunas B a I)
+                  </span>
+                  <span id="live-kpi-impact" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    +1 Contrato • +R$ 0,00
+                  </span>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-white/10 bg-black/50">
+                  <table class="w-full text-left text-[11px] whitespace-nowrap">
+                    <thead>
+                      <tr class="text-slate-400 border-b border-white/10">
+                        <th class="py-2 px-2.5">B: Consultor</th>
+                        <th class="py-2 px-2.5">C: Associado</th>
+                        <th class="py-2 px-2.5">D: Contato</th>
+                        <th class="py-2 px-2.5">E: Venc.</th>
+                        <th class="py-2 px-2.5">F: Status</th>
+                        <th class="py-2 px-2.5">G: Adicional</th>
+                        <th class="py-2 px-2.5">H: Cancel.</th>
+                        <th class="py-2 px-2.5">I: Início</th>
+                      </tr>
+                    </thead>
+                    <tbody id="live-row-preview-body" class="text-white font-medium"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="pt-4 flex flex-col sm:flex-row items-center gap-3 border-t border-white/10">
+                <button type="submit" id="btn-submit-form" class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-gold-gradient hover:brightness-110 text-sgroup-dark font-extrabold text-sm shadow-gold-lg active:scale-[0.99] transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+                  <span id="btn-submit-label">Salvar e Automatizar na Planilha</span>
+                </button>
+                <button type="button" onclick="resetForm()" class="w-full sm:w-auto py-3.5 px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-semibold text-sm transition">
+                  Cancelar / Limpar
+                </button>
+              </div>
+            </form>
+
+            <!-- Card de Resumo Pós-Cadastro -->
+            <div id="last-submission-box" class="hidden mt-6 p-4 rounded-xl bg-emerald-950/50 border border-emerald-500/30 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-emerald-300 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-check"></i> Registro Salvo no Painel!
+                </span>
+                <div class="flex items-center gap-2">
+                  <button onclick="copyLastRowForSheets()" class="px-3 py-1.5 rounded-lg bg-sgroup-gold text-sgroup-dark text-xs font-extrabold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-table-columns"></i> Copiar Linha p/ Sheets
+                  </button>
+                  <button onclick="copySummaryToClipboard()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-regular fa-copy"></i> Copiar WhatsApp
+                  </button>
+                </div>
+              </div>
+              <div id="webhook-missing-warning" class="hidden p-3 rounded-lg bg-amber-500/15 border border-amber-400/40 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span>
+                  <i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i>
+                  <strong>Atenção:</strong> Para gravar direto no Google Sheets sem precisar colar, ative a URL do Apps Script ou clique em <strong>Copiar Linha p/ Sheets</strong>:
+                </span>
+                <button onclick="switchTab('planilha')" class="px-3 py-1.5 rounded-lg bg-amber-400 text-sgroup-dark font-extrabold text-[11px] whitespace-nowrap shrink-0">
+                  Conectar Planilha Agora
+                </button>
+              </div>
+              <pre id="submission-summary-text" class="text-xs text-slate-200 bg-black/40 p-3 rounded-lg whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 4: PLANILHA GOOGLE SHEETS (PROTEGIDA POR SENHA / PIN)         -->
+      <!-- ================================================================= -->
+      <section id="tab-planilha" class="tab-section hidden space-y-6">
+
+        <!-- TELA DE BLOQUEIO POR SENHA -->
+        <div id="planilha-lock-screen" class="max-w-md mx-auto py-4">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-sgroup-gold/35 shadow-2xl text-center space-y-5">
+            <div class="w-16 h-16 rounded-2xl bg-gold-gradient text-sgroup-dark flex items-center justify-center text-2xl mx-auto shadow-gold">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-sgroup-gold">Acesso Restrito • Equipe de Ação</span>
+              <h2 class="text-xl font-extrabold text-white mt-1">Planilha Google Sheets Protegida</h2>
+              <p class="text-xs text-slate-400 mt-1">Digite a senha numérica (PIN) para visualizar, sincronizar ou configurar a planilha.</p>
+            </div>
+
+            <!-- Indicador de Dígitos -->
+            <div class="flex items-center justify-center gap-3 py-2">
+              <span id="pin-dot-0" class="w-3.5 h-3.5 rounded-full bg-white/15 transition-all"></span>
+              <span id="pin-dot-1" class="w-3.5 h-3.5 rounded-full bg-white/15 transition-all"></span>
+              <span id="pin-dot-2" class="w-3.5 h-3.5 rounded-full bg-white/15 transition-all"></span>
+              <span id="pin-dot-3" class="w-3.5 h-3.5 rounded-full bg-white/15 transition-all"></span>
+              <span id="pin-dot-4" class="w-3.5 h-3.5 rounded-full bg-white/15 transition-all"></span>
+              <span id="pin-dot-5" class="w-3.5 h-3.5 rounded-full bg-white/15 transition-all"></span>
+            </div>
+
+            <input type="password" id="planilha-pin-input" oninput="syncPinFromKeyboard(this)" inputmode="numeric" maxlength="6" placeholder="••••" class="w-40 mx-auto text-center tracking-[0.5em] px-4 py-2.5 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-base font-extrabold text-white" />
+
+            <p id="planilha-pin-error" class="hidden text-xs font-bold text-rose-400">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i> Senha incorreta. Tente novamente (Padrão: 2026).
+            </p>
+
+            <!-- Teclado Numérico -->
+            <div class="grid grid-cols-3 gap-2.5 max-w-xs mx-auto pt-1">
+              <button type="button" onclick="dialPlanilhaDigit(1)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">1</button>
+              <button type="button" onclick="dialPlanilhaDigit(2)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">2</button>
+              <button type="button" onclick="dialPlanilhaDigit(3)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">3</button>
+              <button type="button" onclick="dialPlanilhaDigit(4)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">4</button>
+              <button type="button" onclick="dialPlanilhaDigit(5)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">5</button>
+              <button type="button" onclick="dialPlanilhaDigit(6)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">6</button>
+              <button type="button" onclick="dialPlanilhaDigit(7)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">7</button>
+              <button type="button" onclick="dialPlanilhaDigit(8)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">8</button>
+              <button type="button" onclick="dialPlanilhaDigit(9)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">9</button>
+              <button type="button" onclick="clearPlanilhaPin()" class="py-3.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300 active:scale-95 transition">Limpar</button>
+              <button type="button" onclick="dialPlanilhaDigit(0)" class="py-3.5 rounded-xl bg-sgroup-dark/90 hover:bg-white/10 border border-white/10 text-base font-extrabold text-white active:scale-95 transition">0</button>
+              <button type="button" onclick="backspacePlanilhaPin()" class="py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-bold text-slate-300 active:scale-95 transition"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+
+            <button type="button" onclick="verifyPlanilhaPin()" class="w-full max-w-xs py-3 rounded-xl bg-gold-gradient text-sgroup-dark font-extrabold text-xs shadow-gold transition">
+              Desbloquear Planilha
+            </button>
+          </div>
+        </div>
+
+        <!-- CONTEÚDO PROTEGIDO DA PLANILHA -->
+        <div id="planilha-protected-content" class="hidden space-y-6">
+
+          <!-- Cabeçalho & Controles de Integração -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-sgroup-gold/30 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-extrabold uppercase">Desbloqueado</span>
+                  <span id="offline-queue-badge" class="px-2.5 py-0.5 rounded-full bg-sgroup-navy text-sgroup-goldLight border border-sgroup-gold/30 text-[10px] font-bold">Fila: 0 pendentes</span>
+                </div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1">Planilha Oficial • Equipe de Ação</h2>
+                <p class="text-xs text-slate-400">Sincronização bidirecional automática entre o aplicativo e o Google Sheets.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="syncFromGoogleSheets(false)" class="px-3.5 py-2 rounded-xl bg-sgroup-navy hover:bg-blue-900 border border-sgroup-gold/30 text-xs font-bold text-sgroup-goldLight flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-cloud-arrow-down"></i> Puxar da Planilha
+                </button>
+                <button onclick="syncAllLocalRecordsToSheets()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Enviar Tudo
+                </button>
+                <a href="https://docs.google.com/spreadsheets/d/1GonNVibeHrTyNzczGQ9pCpCNVwSArrxoRnbxbZDRfVY/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-gold-gradient text-sgroup-dark text-xs font-extrabold flex items-center gap-1.5 shadow-gold transition">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Google Sheets
+                </a>
+                <button onclick="lockPlanilhaTab(true)" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-xs font-bold text-rose-300 transition">
+                  <i class="fa-solid fa-lock"></i> Bloquear
+                </button>
+              </div>
+            </div>
+
+            <!-- URL do Web App Google Apps Script -->
+            <div class="pt-4 border-t border-white/10 space-y-2">
+              <label for="apps-script-url" class="block text-xs font-bold text-sgroup-goldLight">
+                <i class="fa-solid fa-link mr-1"></i> URL de Integração Google Apps Script (Web App):
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="url" id="apps-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl bg-sgroup-dark border border-white/15 focus:border-sgroup-gold focus:outline-none text-xs font-mono text-white" />
+                <button onclick="saveWebhookUrl()" class="px-4 py-2.5 rounded-xl bg-gold-gradient text-sgroup-dark font-extrabold text-xs shadow-gold whitespace-nowrap">
+                  Salvar Conexão
+                </button>
+              </div>
+            </div>
+
+            <!-- Ferramentas de Backup, Senha e Cópia -->
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="copyAllTableForSheets()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200">
+                  <i class="fa-regular fa-copy text-sgroup-gold mr-1"></i> Copiar Linhas (Colunas B-I)
+                </button>
+                <button onclick="exportToCSV()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200">
+                  <i class="fa-solid fa-file-csv text-emerald-400 mr-1"></i> Baixar CSV
+                </button>
+                <button onclick="exportToJSON()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200">
+                  <i class="fa-solid fa-download text-sky-400 mr-1"></i> Backup JSON
+                </button>
+                <button onclick="restoreInitialData()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300">
+                  <i class="fa-solid fa-rotate-left text-amber-400 mr-1"></i> Restaurar Base Inicial
+                </button>
+              </div>
+
+              <!-- Alterar PIN -->
+              <div class="flex items-center gap-2">
+                <input type="password" id="new-planilha-pin" inputmode="numeric" maxlength="6" placeholder="Novo PIN (4-6 díg.)" class="w-36 px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-xs text-white focus:border-sgroup-gold focus:outline-none" />
+                <button onclick="changePlanilhaPin()" class="px-3 py-2 rounded-xl bg-sgroup-navy border border-sgroup-gold/30 text-xs font-bold text-sgroup-goldLight">
+                  Alterar Senha
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visualização Incorporada da Planilha -->
+          <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-bold text-slate-300"><i class="fa-solid fa-table text-emerald-400 mr-1.5"></i> Visualização ao Vivo (Google Sheets)</span>
+              <span class="text-[11px] text-slate-400">Aba: Equipe de Ação</span>
+            </div>
+            <div class="w-full h-[520px] rounded-xl overflow-hidden border border-white/10 bg-white">
+              <iframe src="https://docs.google.com/spreadsheets/d/1GonNVibeHrTyNzczGQ9pCpCNVwSArrxoRnbxbZDRfVY/htmlembed?widget=true&headers=false" class="w-full h-full border-0" loading="lazy"></iframe>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- ABA 5: CONFIGURAÇÕES & NOTIFICAÇÕES NO SISTEMA DO CELULAR         -->
+      <!-- ================================================================= -->
+      <section id="tab-configuracoes" class="tab-section hidden space-y-6">
+        <div class="max-w-3xl mx-auto space-y-5">
+
+          <div class="glass-panel rounded-2xl p-5 sm:p-7 border border-sgroup-gold/30 space-y-5">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-sgroup-gold">Alertas Nativos • Android / iOS / Desktop</span>
+                <h2 class="text-xl font-extrabold text-white mt-0.5">Configurações de Notificação & Sincronia</h2>
+                <p class="text-xs text-slate-400 mt-1">Ative a permissão e a sincronia em tempo real para ser notificado direto na barra do celular quando houver novo cadastro ou boleto a vencer.</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-sgroup-gold/20 border border-sgroup-gold/40 text-sgroup-gold flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-bell"></i>
+              </div>
+            </div>
+
+            <!-- Bloco 1: Permissão do Sistema -->
+            <div class="p-4 rounded-2xl bg-sgroup-dark/90 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-white">Notificações Push do Sistema (Celular)</span>
+                  <span id="cfg-perm-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30">Aguardando</span>
+                </div>
+                <p class="text-xs text-slate-400">Exibe notificações Push nativas na barra de status e tela de bloqueio do Android e iPhone (PWA).</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="requestAndTestDeviceNotifications()" class="px-4 py-2.5 rounded-xl bg-gold-gradient hover:brightness-110 text-sgroup-dark font-extrabold text-xs shadow-gold transition flex items-center gap-2">
+                  <i class="fa-solid fa-bell"></i> Ativar & Testar Push
+                </button>
+              </div>
+            </div>
+
+            <!-- Dica de Instalação PWA para Push no Celular -->
+            <div class="p-3.5 rounded-2xl bg-sky-950/40 border border-sky-500/30 flex items-start gap-3">
+              <i class="fa-solid fa-mobile-screen-button text-sky-400 text-base mt-0.5 shrink-0"></i>
+              <div class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-sky-300">Para receber Push na barra do celular como um App nativo:</strong><br/>
+                • <strong>Android (Chrome):</strong> Toque nos <strong>3 pontinhos (⋮)</strong> → <strong>Adicionar à tela inicial / Instalar aplicativo</strong> e clique em <em>Ativar & Testar Push</em>.<br/>
+                • <strong>iPhone (Safari):</strong> Toque em <strong>Compartilhar (□↑)</strong> → <strong>Adicionar à Tela de Início</strong>, abra o ícone na tela inicial e toque em <em>Ativar & Testar Push</em>.
+              </div>
+            </div>
+
+            <!-- Bloco 2: Chave Principal de Sincronia Automática & Canal Push -->
+            <div class="p-4 rounded-2xl bg-sgroup-dark/90 border border-sgroup-gold/30 space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-rotate text-emerald-400"></i>
+                    Sincronia & Disparo Push em Tempo Real
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Monitora continuamente a planilha Equipe de Ação e envia Push no celular.</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input type="checkbox" id="cfg-sync-enabled" onchange="saveNotificationSettings()" class="sr-only peer" checked>
+                  <div class="w-12 h-7 bg-white/15 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/10">
+                <div>
+                  <label for="cfg-sync-interval" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">Intervalo de Verificação</label>
+                  <select id="cfg-sync-interval" onchange="saveNotificationSettings()" class="w-full px-3 py-2.5 rounded-xl bg-[#0B2545] border border-white/15 text-xs font-bold text-white focus:border-sgroup-gold focus:outline-none">
+                    <option value="15000">A cada 15 segundos (Tempo Real)</option>
+                    <option value="30000" selected>A cada 30 segundos (Recomendado)</option>
+                    <option value="60000">A cada 1 minuto</option>
+                    <option value="300000">A cada 5 minutos</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="cfg-consultor-scope" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1.5">Filtrar Alertas por Consultor</label>
+                  <select id="cfg-consultor-scope" onchange="saveNotificationSettings()" class="w-full px-3 py-2.5 rounded-xl bg-[#0B2545] border border-white/15 text-xs font-bold text-white focus:border-sgroup-gold focus:outline-none">
+                    <option value="TODOS">Toda a Equipe de Ação</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Canal Push Remoto Multi-Aparelho (Recebe mesmo com o navegador fechado) -->
+              <div class="pt-3 border-t border-white/10 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="cfg-push-topic" class="text-[11px] font-bold uppercase tracking-wider text-sgroup-goldLight flex items-center gap-1.5">
+                    <i class="fa-solid fa-tower-broadcast"></i> Canal Push Remoto (2º Plano / Tela Bloqueada)
+                  </label>
+                  <span id="cfg-push-stream-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Conectado</span>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="cfg-push-topic" onchange="saveNotificationSettings()" placeholder="sgroup-nacional-equipe-acao-2026" class="flex-1 px-3 py-2 rounded-xl bg-[#0B2545] border border-white/15 text-xs font-mono text-white focus:border-sgroup-gold focus:outline-none" />
+                  <button type="button" onclick="copyPushTopicUrl()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-sgroup-goldLight whitespace-nowrap">
+                    <i class="fa-regular fa-copy mr-1"></i> Copiar Tópico
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-400">Todos os celulares da equipe conectados ao mesmo tópico recebem Push instantâneo ao salvar um novo cadastro ou detectar boleto a vencer.</p>
+              </div>
+            </div>
+
+            <!-- Bloco 3: Gatilhos Individuais -->
+            <div class="space-y-3">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Eventos que disparam notificação no celular:</p>
+
+              <label class="p-4 rounded-2xl bg-sgroup-dark/80 border border-white/10 flex items-center justify-between gap-4 cursor-pointer hover:border-sgroup-gold/30 transition">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-user-plus"></i>
+                  </div>
+                  <div>
+                    <span class="text-sm font-bold text-white block">Novo Cadastro de Associado</span>
+                    <span class="text-xs text-slate-400">Notifica imediatamente sempre que um novo associado for salvo ou sincronizado da planilha.</span>
+                  </div>
+                </div>
+                <input type="checkbox" id="cfg-notify-new" onchange="saveNotificationSettings()" class="w-5 h-5 accent-[#D4AF37] rounded cursor-pointer" checked>
+              </label>
+
+              <label class="p-4 rounded-2xl bg-sgroup-dark/80 border border-white/10 flex items-center justify-between gap-4 cursor-pointer hover:border-sgroup-gold/30 transition">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                  </div>
+                  <div>
+                    <span class="text-sm font-bold text-white block">Boletos de Associados a Vencer (Amanhã e Hoje)</span>
+                    <span class="text-xs text-slate-400">Avisa 1 dia antes e no dia do vencimento (dias 5, 10, 15, 20, 25 e 30) para envio do boleto.</span>
+                  </div>
+                </div>
+                <input type="checkbox" id="cfg-notify-due" onchange="saveNotificationSettings()" class="w-5 h-5 accent-[#D4AF37] rounded cursor-pointer" checked>
+              </label>
+            </div>
+
+            <!-- Ação Manual de Verificação -->
+            <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span id="cfg-last-check-label" class="text-xs text-slate-400">Sincronia ativa e pronta para alertar.</span>
+              <button onclick="runManualSyncAndBillCheck()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-bolt"></i> Sincronizar & Verificar Boletos Agora
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MENU INFERIOR FIXO PARA CELULAR & TABLET                              -->
+  <!-- ===================================================================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-[#071122]/95 backdrop-blur-lg border-t border-sgroup-gold/30 z-50 px-1 pt-2 pb-safe shadow-[0_-10px_25px_rgba(0,0,0,0.6)]">
+    <div class="grid grid-cols-5 gap-0.5 max-w-md mx-auto">
+      <button onclick="switchTab('dashboard')" id="nav-mob-dashboard" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-sgroup-gold bg-sgroup-gold/10 transition">
+        <i class="fa-solid fa-chart-pie text-base mb-1"></i>
+        <span class="text-[10px] font-bold">Painel</span>
+      </button>
+
+      <button onclick="switchTab('calendario')" id="nav-mob-calendario" class="nav-btn-mob relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-400 hover:text-white transition">
+        <span id="badge-mob-alerta" class="hidden absolute top-1.5 right-2 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center animate-pulse">0</span>
+        <i class="fa-solid fa-calendar-day text-base mb-1"></i>
+        <span class="text-[10px] font-semibold">Boletos</span>
+      </button>
+
+      <button onclick="switchTab('cadastro')" id="nav-mob-cadastro" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-400 hover:text-white transition">
+        <i class="fa-solid fa-circle-plus text-base mb-1"></i>
+        <span class="text-[10px] font-semibold">Preencher</span>
+      </button>
+
+      <button onclick="switchTab('planilha')" id="nav-mob-planilha" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-400 hover:text-white transition">
+        <i class="fa-solid fa-table text-base mb-1"></i>
+        <span class="text-[10px] font-semibold">Planilha</span>
+      </button>
+
+      <button onclick="switchTab('configuracoes')" id="nav-mob-configuracoes" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-400 hover:text-white transition">
+        <i class="fa-solid fa-gear text-base mb-1"></i>
+        <span class="text-[10px] font-semibold">Config.</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICAÇÃO TOAST FLUTUANTE                                           -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 pointer-events-none space-y-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE EDIÇÃO RÁPIDA DE ASSOCIADO                                   -->
+  <!-- ===================================================================== -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-lg rounded-2xl p-6 border border-sgroup-gold/40 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-sgroup-gold">Edição Direta • Planilha Equipe de Ação</span>
+          <h3 class="text-base font-bold text-white">Editar Registro do Associado</h3>
+        </div>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <input type="hidden" id="edit-id" />
+      <div class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Associado</label>
+            <input type="text" id="edit-associado" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Consultor</label>
+            <input type="text" id="edit-consultor" list="consultores-list" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white uppercase" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Contato (WhatsApp)</label>
+            <input type="tel" id="edit-contato" oninput="maskPhone(this)" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
+            <select id="edit-status" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white">
+              <option value="Em dia">Em dia</option>
+              <option value="Inadimplente">Inadimplente</option>
+              <option value="Revistoria">Revistoria</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Vencimento</label>
+            <select id="edit-vencimento" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white">
+              <option value="5">Dia 5</option>
+              <option value="10">Dia 10</option>
+              <option value="15">Dia 15</option>
+              <option value="20">Dia 20</option>
+              <option value="25">Dia 25</option>
+              <option value="30">Dia 30</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Valor Adicional (R$)</label>
+            <input type="text" id="edit-valores" inputmode="decimal" onfocus="clearDefaultCurrency(this)" oninput="maskCurrency(this)" onblur="finalizeCurrency(this)" placeholder="0,00" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Data de Início</label>
+            <input type="text" id="edit-inicio" placeholder="DD/MM/AAAA" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Cancelamento</label>
+            <input type="text" id="edit-cancelamento" class="w-full px-3 py-2 rounded-xl bg-sgroup-dark border border-white/15 text-sm text-white" />
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+        <button onclick="openEditInFullForm()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-sgroup-goldLight">
+          <i class="fa-solid fa-up-right-from-square mr-1"></i> Abrir no Formulário
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-white/5 text-xs font-semibold text-slate-300">Cancelar</button>
+          <button onclick="saveEditModal()" class="px-4 py-2 rounded-xl bg-gold-gradient text-sgroup-dark text-xs font-bold shadow-gold">Salvar Alterações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT COMPLETO                                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    const SHEET_ID = '1GonNVibeHrTyNzczGQ9pCpCNVwSArrxoRnbxbZDRfVY';
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwLxcTMHWLuT4M1H4raYN-UsqKGIf3kvXAMibm3uhg9CngnSLRrVC2XVVX2rypQKvUU/exec';
+    const STORAGE_KEY = 'sgroup_nacional_equipe_acao_v1';
+    const WEBHOOK_KEY = 'sgroup_nacional_webhook_url';
+    const OFFLINE_QUEUE_KEY = 'sgroup_nacional_automation_queue_v1';
+    const PLANILHA_PIN_KEY = 'sgroup_nacional_planilha_pin_v1';
+
+    const INITIAL_RECORDS = [
+      { id: 1, sheetRow: 7, consultor: 'FELIPE SOUSA SANTOS', associado: 'Jose Alves de Oliveira filho', contato: '(85)99161-3453', vencimento: '15', status: 'Em dia', valoresAdicionais: 0, cancelamento: '-', dataInicio: '13/01/2023' },
+      { id: 2, sheetRow: 8, consultor: 'FELIPE SOUSA SANTOS', associado: 'Pedro henrique aires do nascimento', contato: '(85)98166-5010', vencimento: '15', status: 'Em dia', valoresAdicionais: 9.99, cancelamento: '-', dataInicio: '11/05/2023' },
+      { id: 3, sheetRow: 9, consultor: 'FELIPE SOUSA SANTOS', associado: 'JOSIANNYO BRAGA DA SILVA', contato: '(85)99405-7635', vencimento: '15', status: 'Em dia', valoresAdicionais: 0, cancelamento: '-', dataInicio: '14/11/2023' },
+      { id: 4, sheetRow: 10, consultor: 'FELIPE SOUSA SANTOS', associado: 'LUCAS MADSON ALVES SOUSA', contato: '(61)99253-5265', vencimento: '15', status: 'Em dia', valoresAdicionais: 0, cancelamento: '-', dataInicio: '11/11/2023' },
+      { id: 5, sheetRow: 11, consultor: 'FELIPE SOUSA SANTOS', associado: 'ERILENE NAZARIO GOMES', contato: '(85)99116-2869', vencimento: '10', status: 'Em dia', valoresAdicionais: 9.99, cancelamento: '-', dataInicio: '05/11/2024' },
+      { id: 6, sheetRow: 12, consultor: 'FELIPE SOUSA SANTOS', associado: 'MARCUS MOTA DE CASTRO JUNIOR', contato: '(85)99651-3069', vencimento: '15', status: 'Em dia', valoresAdicionais: 9.99, cancelamento: '-', dataInicio: '13/11/2024' },
+      { id: 7, sheetRow: 13, consultor: 'FELIPE SOUSA SANTOS', associado: 'Elias Ribeiro de Lima neto', contato: '(85)991359095', vencimento: '15', status: 'Em dia', valoresAdicionais: 0, cancelamento: '-', dataInicio: '18/11/2026' },
+      { id: 8, sheetRow: 14, consultor: 'FELIPE SOUSA SANTOS', associado: 'ANTONIO EDSON FERREIRA TEODOSIO', contato: '(85)99999-3851', vencimento: '25', status: 'Em dia', valoresAdicionais: 0, cancelamento: '-', dataInicio: '21/11/2026' },
+      { id: 9, sheetRow: 15, consultor: 'FELIPE SOUSA SANTOS', associado: 'ROBSON CABRAL VIANA', contato: '(85)9907-4399', vencimento: '25', status: 'Em dia', valoresAdicionais: 0, cancelamento: '-', dataInicio: '23/11/2026' }
+    ];
+
+    let records = [];
+    let automationQueue = [];
+    let currentStatusFilter = 'TODOS';
+    let lastSavedRowTSV = '';
+    let statusChartInstance = null;
+    let monthlyCycleChartInstance = null;
+    let vencimentoChartInstance = null;
+    let planilhaUnlocked = false;
+    let currentDialedPin = '';
+    let refDate = new Date();
+    let calendarViewDate = new Date(refDate.getFullYear(), refDate.getMonth(), 1);
+    let selectedCalendarDay = 15;
+    let sentBoletosMap = JSON.parse(localStorage.getItem('sgroup_sent_boletos') || '{}');
+    let autoSyncIntervalId = null;
+    let isSyncingNow = false;
+    let serviceWorkerRegistration = null;
+    const NOTIFIED_BILLS_KEY = 'sgroup_notified_upcoming_bills_v1';
+    const NOTIF_SETTINGS_KEY = 'sgroup_notif_settings_v1';
+    const KNOWN_RECORDS_KEY = 'sgroup_known_associates_v1';
+    let notifiedBillsMap = JSON.parse(localStorage.getItem(NOTIFIED_BILLS_KEY) || '{}');
+    let notifSettings = {
+      syncEnabled: true,
+      intervalMs: 30000,
+      notifyNew: true,
+      notifyDue: true,
+      consultorScope: 'TODOS',
+      pushTopic: 'sgroup-nacional-equipe-acao-2026'
+    };
+    let pushEventSource = null;
+
+    function loadInitialRecords() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            records = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      records = INITIAL_RECORDS.map(item => ({ ...item }));
+      saveRecords();
+    }
+
+    function getActiveWebhookUrl() {
+      const saved = (localStorage.getItem(WEBHOOK_KEY) || '').trim();
+      return saved || DEFAULT_WEBHOOK_URL;
+    }
+
+    function saveWebhookUrl() {
+      const inputEl = document.getElementById('apps-script-url');
+      const url = (inputEl ? inputEl.value.trim() : '') || DEFAULT_WEBHOOK_URL;
+      if (inputEl) inputEl.value = url;
+      localStorage.setItem(WEBHOOK_KEY, url);
+      showToast('Conexão com Google Apps Script salva e ativa!', 'success');
+      processAutomationQueue();
+      syncFromGoogleSheets(false);
+    }
+
+    function loadWebhookUrl() {
+      const saved = (localStorage.getItem(WEBHOOK_KEY) || '').trim();
+      const activeUrl = saved || DEFAULT_WEBHOOK_URL;
+      if (!saved) {
+        localStorage.setItem(WEBHOOK_KEY, activeUrl);
+      }
+      const inputEl = document.getElementById('apps-script-url');
+      if (inputEl) {
+        inputEl.value = activeUrl;
+      }
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        console.error('Erro ao salvar no navegador:', e);
+      }
+    }
+
+    function loadAutomationQueue() {
+      try {
+        const raw = localStorage.getItem(OFFLINE_QUEUE_KEY);
+        automationQueue = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        automationQueue = [];
+      }
+      updateOfflineQueueBadge();
+    }
+
+    function saveAutomationQueue() {
+      try {
+        localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(automationQueue));
+      } catch (e) {}
+      updateOfflineQueueBadge();
+    }
+
+    function updateOfflineQueueBadge() {
+      const badge = document.getElementById('offline-queue-badge');
+      if (!badge) return;
+      badge.textContent = `Fila: ${automationQueue.length} pendente${automationQueue.length === 1 ? '' : 's'}`;
+    }
+
+    function setTodayDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      const dateInput = document.getElementById('input-inicio');
+      if (dateInput) dateInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn-desk').forEach(btn => {
+        btn.className = 'nav-btn-desk w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all';
+      });
+      const activeDesk = document.getElementById(`nav-desk-${tabName}`);
+      if (activeDesk) {
+        activeDesk.className = 'nav-btn-desk w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm transition-all bg-gold-gradient text-sgroup-dark font-bold shadow-gold';
+      }
+
+      document.querySelectorAll('.nav-btn-mob').forEach(btn => {
+        btn.className = 'nav-btn-mob relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-400 hover:text-white transition';
+      });
+      const activeMob = document.getElementById(`nav-mob-${tabName}`);
+      if (activeMob) {
+        activeMob.className = 'nav-btn-mob relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-sgroup-gold bg-sgroup-gold/10 font-bold transition';
+      }
+
+      const titles = {
+        dashboard: ['Painel de Acompanhamento', 'Indicadores em tempo real da Equipe de Ação • SGroup Nacional'],
+        calendario: ['Calendário & Vencimentos', 'Alertas automáticos 1 dia antes do vencimento para envio de boletos'],
+        cadastro: ['Novo Preenchimento', 'Cadastro de associado integrado à planilha oficial'],
+        planilha: ['Planilha Google Sheets', 'Visualização ao vivo, sincronização e backup de dados'],
+        configuracoes: ['Configurações & Notificações', 'Permissão de alertas no celular e sincronização em tempo real']
+      };
+      document.getElementById('page-header-title').textContent = titles[tabName][0];
+      document.getElementById('page-header-subtitle').textContent = titles[tabName][1];
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabName === 'dashboard') {
+        updateCharts();
+      } else if (tabName === 'calendario') {
+        renderCalendarModule();
+      } else if (tabName === 'planilha') {
+        renderPlanilhaLockState();
+      } else if (tabName === 'configuracoes') {
+        renderSettingsUI();
+      }
+    }
+
+    function updateAllUI() {
+      updateKPIs();
+      renderAssociados();
+      updateCharts();
+      renderConsultorRanking();
+      renderCalendarModule();
+    }
+
+    // =========================================================================
+    // KPIS & LISTAGEM DE ASSOCIADOS (TABELA DESKTOP + CARDS MOBILE)
+    // =========================================================================
+    function updateKPIs() {
+      const ativos = records.filter(r => r.status !== 'Cancelado');
+      const emDia = records.filter(r => r.status === 'Em dia').length;
+      const inadimplentes = records.filter(r => r.status === 'Inadimplente').length;
+      const revistoria = records.filter(r => r.status === 'Revistoria').length;
+      const cancelados = records.filter(r => r.status === 'Cancelado').length;
+      const totalValores = records.reduce((acc, r) => acc + (Number(r.valoresAdicionais) || 0), 0);
+
+      const elTotal = document.getElementById('kpi-total');
+      const elEmDia = document.getElementById('kpi-em-dia');
+      const elInad = document.getElementById('kpi-inadimplentes');
+      const elRevis = document.getElementById('kpi-revistoria');
+      const elValores = document.getElementById('kpi-valores');
+      const elCanc = document.getElementById('kpi-cancelados');
+      const elContratos = document.getElementById('kpi-contratos');
+
+      if (elTotal) elTotal.textContent = ativos.length;
+      if (elEmDia) elEmDia.textContent = emDia;
+      if (elInad) elInad.textContent = inadimplentes;
+      if (elRevis) elRevis.textContent = revistoria;
+      if (elValores) elValores.textContent = formatBRL(totalValores);
+      if (elCanc) elCanc.textContent = cancelados;
+      if (elContratos) elContratos.textContent = records.length;
+    }
+
+    function setStatusFilter(status) {
+      currentStatusFilter = status;
+      document.querySelectorAll('#status-filter-group .filter-pill').forEach(btn => {
+        if (btn.dataset.filter === status) {
+          btn.className = 'filter-pill active px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-gradient text-sgroup-dark transition';
+        } else {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition';
+        }
+      });
+      renderAssociados();
+    }
+
+    function getStatusBadgeHTML(status, clickableId = null) {
+      const styles = {
+        'Em dia': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        'Inadimplente': 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        'Revistoria': 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        'Cancelado': 'bg-slate-500/20 text-slate-300 border-slate-500/40'
+      };
+      const icons = {
+        'Em dia': 'fa-circle-check',
+        'Inadimplente': 'fa-triangle-exclamation',
+        'Revistoria': 'fa-car-burst',
+        'Cancelado': 'fa-ban'
+      };
+      const cls = styles[status] || styles['Em dia'];
+      const ico = icons[status] || 'fa-circle-info';
+
+      if (clickableId !== null) {
+        return `
+          <button onclick="cycleRecordStatus(${clickableId})" title="Toque para alternar status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold hover:brightness-110 active:scale-95 transition ${cls}">
+            <i class="fa-solid ${ico}"></i>
+            <span>${escapeHtml(status)}</span>
+          </button>
+        `;
+      }
+      return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${cls}">
+          <i class="fa-solid ${ico}"></i>
+          <span>${escapeHtml(status)}</span>
+        </span>
+      `;
+    }
+
+    function renderAssociados() {
+      const searchTerm = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const vencFilter = document.getElementById('vencimento-filter')?.value || 'TODOS';
+      const tbody = document.getElementById('associados-table-body');
+      const mobileCards = document.getElementById('associados-mobile-cards');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = records.filter(r => {
+        if (currentStatusFilter !== 'TODOS' && r.status !== currentStatusFilter) return false;
+        if (vencFilter !== 'TODOS' && String(r.vencimento) !== String(vencFilter)) return false;
+        if (searchTerm) {
+          const hay = `${r.associado} ${r.consultor} ${r.contato} ${r.status}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        if (tbody) tbody.innerHTML = '';
+        if (mobileCards) mobileCards.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+      if (emptyState) emptyState.classList.add('hidden');
+
+      if (tbody) {
+        tbody.innerHTML = filtered.map(r => {
+          const cleanPhone = (r.contato || '').replace(/\D/g, '');
+          const waHref = cleanPhone ? `https://wa.me/55${cleanPhone}` : '#';
+          return `
+            <tr class="hover:bg-white/[0.03] transition">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-white">${escapeHtml(r.associado)}</div>
+                ${r.cancelamento && r.cancelamento !== '-' ? `<div class="text-[11px] text-rose-400">Cancel.: ${escapeHtml(r.cancelamento)}</div>` : ''}
+              </td>
+              <td class="py-3.5 px-4 text-xs font-semibold text-sgroup-goldLight">${escapeHtml(r.consultor)}</td>
+              <td class="py-3.5 px-4">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:underline">
+                  <i class="fa-brands fa-whatsapp"></i> ${escapeHtml(r.contato || '-')}
+                </a>
+              </td>
+              <td class="py-3.5 px-4 text-center">
+                <span class="px-2.5 py-1 rounded-lg bg-sgroup-navy border border-sgroup-gold/30 text-xs font-extrabold text-sgroup-goldLight">Dia ${escapeHtml(r.vencimento)}</span>
+              </td>
+              <td class="py-3.5 px-4 text-center">${getStatusBadgeHTML(r.status, r.id)}</td>
+              <td class="py-3.5 px-4 text-right font-bold text-xs ${Number(r.valoresAdicionais) > 0 ? 'text-sgroup-goldLight' : 'text-slate-400'}">
+                ${formatBRL(r.valoresAdicionais)}
+              </td>
+              <td class="py-3.5 px-4 text-center text-xs text-slate-300">${escapeHtml(r.dataInicio || '-')}</td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+                <button onclick="openEditModal(${r.id})" title="Editar" class="p-2 rounded-lg bg-white/5 hover:bg-sgroup-gold/20 text-sgroup-goldLight transition">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button onclick="deleteRecord(${r.id})" title="Excluir" class="p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 text-rose-400 transition">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (mobileCards) {
+        mobileCards.innerHTML = filtered.map(r => {
+          const cleanPhone = (r.contato || '').replace(/\D/g, '');
+          const waHref = cleanPhone ? `https://wa.me/55${cleanPhone}` : '#';
+          return `
+            <div class="p-4 rounded-2xl bg-sgroup-dark/90 border border-white/10 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-sgroup-goldLight block truncate">
+                    <i class="fa-solid fa-user-tie mr-1"></i>${escapeHtml(r.consultor)}
+                  </span>
+                  <h4 class="font-bold text-sm text-white leading-snug mt-0.5">${escapeHtml(r.associado)}</h4>
+                </div>
+                ${getStatusBadgeHTML(r.status, r.id)}
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-xs bg-black/30 p-2.5 rounded-xl border border-white/5">
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Vencimento</span>
+                  <strong class="text-sgroup-goldLight">Dia ${escapeHtml(r.vencimento)}</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Adicional</span>
+                  <strong class="text-white">${formatBRL(r.valoresAdicionais)}</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Início</span>
+                  <strong class="text-slate-200">${escapeHtml(r.dataInicio || '-')}</strong>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <i class="fa-brands fa-whatsapp"></i> ${escapeHtml(r.contato || 'WhatsApp')}
+                </a>
+                <button onclick="openEditModal(${r.id})" class="py-2 px-3 rounded-xl bg-white/10 text-sgroup-goldLight text-xs font-bold">
+                  <i class="fa-solid fa-pen mr-1"></i> Editar
+                </button>
+                <button onclick="deleteRecord(${r.id})" class="py-2 px-3 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-bold">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // GRÁFICOS ANALÍTICOS (CHART.JS) & RANKING DE CONSULTORES
+    // =========================================================================
+    function updateCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      // 1. Situação da Carteira (Doughnut)
+      const statusCanvas = document.getElementById('statusChart');
+      if (statusCanvas) {
+        const emDia = records.filter(r => r.status === 'Em dia').length;
+        const inadimplentes = records.filter(r => r.status === 'Inadimplente').length;
+        const revistoria = records.filter(r => r.status === 'Revistoria').length;
+        const cancelados = records.filter(r => r.status === 'Cancelado').length;
+
+        if (statusChartInstance) statusChartInstance.destroy();
+        statusChartInstance = new Chart(statusCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: ['Em dia', 'Inadimplentes', 'Revistoria', 'Cancelados'],
+            datasets: [{
+              data: [emDia, inadimplentes, revistoria, cancelados],
+              backgroundColor: ['#10B981', '#F43F5E', '#F59E0B', '#64748B'],
+              borderColor: '#071122',
+              borderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      // 2. Ciclo de Vencimentos (Bar)
+      const vencCanvas = document.getElementById('vencimentoChart');
+      if (vencCanvas) {
+        const days = ['5', '10', '15', '20', '25', '30'];
+        const active = records.filter(r => r.status !== 'Cancelado');
+        const counts = days.map(d => active.filter(r => String(r.vencimento) === d).length);
+
+        if (vencimentoChartInstance) vencimentoChartInstance.destroy();
+        vencimentoChartInstance = new Chart(vencCanvas, {
+          type: 'bar',
+          data: {
+            labels: days.map(d => `Dia ${d}`),
+            datasets: [{
+              label: 'Associados Ativos',
+              data: counts,
+              backgroundColor: 'rgba(212, 175, 55, 0.75)',
+              borderColor: '#F3D06B',
+              borderWidth: 1.5,
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: '#CBD5E1', font: { size: 11, weight: 'bold' } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: '#94A3B8', stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            }
+          }
+        });
+      }
+
+      // 3. Evolução Mensal de Contratos (Ciclo Dia 26 a Dia 25)
+      updateMonthlyCycleChart();
+    }
+
+    function parseDateBR(dateStr) {
+      if (!dateStr) return null;
+      const clean = String(dateStr).trim();
+      if (clean.includes('/')) {
+        const [d, m, y] = clean.split('/').map(Number);
+        if (y && m && d) return new Date(y, m - 1, d);
+      } else if (clean.includes('-')) {
+        const [y, m, d] = clean.split('-').map(Number);
+        if (y && m && d) return new Date(y, m - 1, d);
+      }
+      return null;
+    }
+
+    function getCycleBucketForDate(dateObj) {
+      if (!dateObj || isNaN(dateObj.getTime())) return null;
+      const day = dateObj.getDate();
+      let endMonth = dateObj.getMonth();
+      let endYear = dateObj.getFullYear();
+
+      // Ciclo vai de 26 de um mês até 25 do mês seguinte
+      if (day >= 26) {
+        endMonth += 1;
+        if (endMonth > 11) {
+          endMonth = 0;
+          endYear += 1;
+        }
+      }
+
+      let startMonth = endMonth - 1;
+      let startYear = endYear;
+      if (startMonth < 0) {
+        startMonth = 11;
+        startYear -= 1;
+      }
+
+      const startLabel = `26/${String(startMonth + 1).padStart(2, '0')}/${startYear}`;
+      const endLabel = `25/${String(endMonth + 1).padStart(2, '0')}/${endYear}`;
+      const shortMonth = new Date(endYear, endMonth, 1).toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '').toUpperCase();
+
+      return {
+        key: `${endYear}-${String(endMonth + 1).padStart(2, '0')}`,
+        shortLabel: `${shortMonth}/${String(endYear).slice(-2)}`,
+        rangeLabel: `${startLabel} a ${endLabel}`,
+        sortVal: endYear * 100 + (endMonth + 1)
+      };
+    }
+
+    function updateMonthlyCycleChart() {
+      const cycleCanvas = document.getElementById('monthlyCycleChart');
+      const cardsContainer = document.getElementById('monthly-evolution-cards');
+      const badgeEl = document.getElementById('cycle-highlight-badge');
+      if (!cycleCanvas) return;
+
+      const today = getTodayMidnight();
+      const currentCycle = getCycleBucketForDate(today);
+      if (badgeEl && currentCycle) {
+        badgeEl.textContent = `Fechamento ${currentCycle.rangeLabel}`;
+      }
+
+      const bucketsMap = {};
+      records.forEach(r => {
+        const dt = parseDateBR(r.dataInicio);
+        const bucket = getCycleBucketForDate(dt);
+        if (!bucket) return;
+        if (!bucketsMap[bucket.key]) {
+          bucketsMap[bucket.key] = { ...bucket, count: 0, adicionais: 0 };
+        }
+        bucketsMap[bucket.key].count += 1;
+        bucketsMap[bucket.key].adicionais += Number(r.valoresAdicionais) || 0;
+      });
+
+      if (currentCycle && !bucketsMap[currentCycle.key]) {
+        bucketsMap[currentCycle.key] = { ...currentCycle, count: 0, adicionais: 0 };
+      }
+
+      const sortedBuckets = Object.values(bucketsMap).sort((a, b) => a.sortVal - b.sortVal).slice(-8);
+
+      if (monthlyCycleChartInstance) monthlyCycleChartInstance.destroy();
+      monthlyCycleChartInstance = new Chart(cycleCanvas, {
+        type: 'bar',
+        data: {
+          labels: sortedBuckets.map(b => b.shortLabel),
+          datasets: [{
+            label: 'Contratos no Ciclo (26→25)',
+            data: sortedBuckets.map(b => b.count),
+            backgroundColor: 'rgba(56, 189, 248, 0.7)',
+            borderColor: '#38BDF8',
+            borderWidth: 1.5,
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  const item = sortedBuckets[ctx.dataIndex];
+                  return item ? `Período: ${item.rangeLabel}` : '';
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#E2E8F0', font: { size: 11, weight: 'bold' } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: '#94A3B8', stepSize: 1 }, grid: { color: 'rgba(255,255,255,0.06)' } }
+          }
+        }
+      });
+
+      if (cardsContainer) {
+        const recentFour = sortedBuckets.slice(-4).reverse();
+        cardsContainer.innerHTML = recentFour.map(b => `
+          <div class="p-3 rounded-xl bg-sgroup-dark/80 border border-white/10 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-sgroup-goldLight">${escapeHtml(b.shortLabel)}</span>
+              <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[11px] font-extrabold">${b.count} contrato(s)</span>
+            </div>
+            <p class="text-[11px] text-slate-400">${escapeHtml(b.rangeLabel)}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderConsultorRanking() {
+      const container = document.getElementById('consultor-ranking-list');
+      if (!container) return;
+
+      const map = {};
+      records.forEach(r => {
+        const name = (r.consultor || 'SEM CONSULTOR').trim().toUpperCase();
+        if (!map[name]) map[name] = { name, total: 0, ativos: 0 };
+        map[name].total += 1;
+        if (r.status !== 'Cancelado') map[name].ativos += 1;
+      });
+
+      const list = Object.values(map).sort((a, b) => b.ativos - a.ativos || b.total - a.total);
+      const maxVal = list.length > 0 ? Math.max(...list.map(i => i.total), 1) : 1;
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Nenhum consultor registrado.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.slice(0, 6).map((item, idx) => {
+        const pct = Math.round((item.total / maxVal) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-white truncate pr-2">
+                <span class="text-sgroup-gold mr-1">#${idx + 1}</span>${escapeHtml(item.name)}
+              </span>
+              <span class="text-[11px] font-extrabold text-sgroup-goldLight shrink-0">${item.ativos} ativo(s) / ${item.total}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-gold-gradient transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function cycleRecordStatus(id) {
+      const order = ['Em dia', 'Inadimplente', 'Revistoria', 'Cancelado'];
+      const idx = records.findIndex(r => r.id === id);
+      if (idx === -1) return;
+
+      const currentIdx = order.indexOf(records[idx].status);
+      const nextStatus = order[(currentIdx + 1) % order.length];
+      records[idx].status = nextStatus;
+      if (nextStatus === 'Cancelado' && (!records[idx].cancelamento || records[idx].cancelamento === '-')) {
+        records[idx].cancelamento = new Date().toLocaleDateString('pt-BR');
+      }
+
+      saveRecords();
+      updateAllUI();
+      showToast(`Status de ${records[idx].associado} alterado para "${nextStatus}"`, 'success');
+      await pushRecordToGoogleSheets(records[idx], 'upsert', records[idx].associado);
+    }
+
+    function openEditModal(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      document.getElementById('edit-id').value = rec.id;
+      document.getElementById('edit-associado').value = rec.associado;
+      document.getElementById('edit-consultor').value = rec.consultor;
+      document.getElementById('edit-contato').value = rec.contato;
+      document.getElementById('edit-status').value = rec.status;
+      document.getElementById('edit-vencimento').value = String(rec.vencimento);
+      document.getElementById('edit-valores').value = Number(rec.valoresAdicionais || 0).toFixed(2).replace('.', ',');
+      document.getElementById('edit-inicio').value = rec.dataInicio || '';
+      document.getElementById('edit-cancelamento').value = rec.cancelamento || '-';
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function openEditInFullForm() {
+      const id = Number(document.getElementById('edit-id').value);
+      const rec = records.find(r => r.id === id);
+      closeEditModal();
+      if (!rec) return;
+
+      document.getElementById('form-edit-id').value = rec.id;
+      document.getElementById('form-sheet-row').value = rec.sheetRow || '';
+      document.getElementById('input-consultor').value = rec.consultor;
+      document.getElementById('input-associado').value = rec.associado;
+      document.getElementById('input-contato').value = rec.contato;
+      selectVencimento(String(rec.vencimento));
+      document.getElementById('input-status').value = rec.status;
+      document.getElementById('input-valores').value = Number(rec.valoresAdicionais || 0).toFixed(2).replace('.', ',');
+      document.getElementById('input-cancelamento').value = rec.cancelamento || '-';
+
+      if (rec.dataInicio && rec.dataInicio.includes('/')) {
+        const [dd, mm, yyyy] = rec.dataInicio.split('/');
+        if (yyyy && mm && dd) document.getElementById('input-inicio').value = `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}`;
+      }
+
+      document.getElementById('form-mode-badge').innerHTML = '<i class="fa-solid fa-pen"></i> Modo Edição • Planilha Equipe de Ação';
+      document.getElementById('form-mode-title').textContent = `Editando: ${rec.associado}`;
+      document.getElementById('form-mode-subtitle').textContent = 'Altere os dados abaixo e clique em Salvar Alterações na Planilha.';
+      document.getElementById('btn-submit-label').textContent = 'Salvar Alterações na Planilha';
+      updateLiveFormAutomation();
+      switchTab('cadastro');
+    }
+
+    async function saveEditModal() {
+      const id = Number(document.getElementById('edit-id').value);
+      const idx = records.findIndex(r => r.id === id);
+      if (idx === -1) return;
+
+      const originalAssociado = records[idx].associado;
+      records[idx].associado = document.getElementById('edit-associado').value.trim();
+      records[idx].consultor = document.getElementById('edit-consultor').value.trim().toUpperCase();
+      records[idx].contato = document.getElementById('edit-contato').value.trim();
+      records[idx].status = document.getElementById('edit-status').value;
+      records[idx].vencimento = document.getElementById('edit-vencimento').value;
+      records[idx].valoresAdicionais = parseCurrency(document.getElementById('edit-valores').value);
+      records[idx].dataInicio = document.getElementById('edit-inicio').value.trim() || records[idx].dataInicio;
+      records[idx].cancelamento = document.getElementById('edit-cancelamento').value.trim() || '-';
+
+      saveRecords();
+      updateAllUI();
+      closeEditModal();
+      const synced = await pushRecordToGoogleSheets(records[idx], 'upsert', originalAssociado);
+      showToast(synced ? 'Alteração salva e enviada para a planilha!' : 'Registro atualizado no painel!', 'success');
+    }
+
+    async function deleteRecord(id) {
+      const target = records.find(r => r.id === id);
+      records = records.filter(r => r.id !== id);
+      saveRecords();
+      updateAllUI();
+      if (target) {
+        await pushRecordToGoogleSheets(target, 'delete', target.associado);
+      }
+      showToast('Registro removido da lista.', 'info');
+    }
+
+    function resetForm() {
+      document.getElementById('form-edit-id').value = '';
+      document.getElementById('form-sheet-row').value = '';
+      document.getElementById('input-associado').value = '';
+      document.getElementById('input-contato').value = '';
+      document.getElementById('input-valores').value = '';
+      document.getElementById('input-cancelamento').value = '';
+      document.getElementById('input-status').value = 'Em dia';
+      selectVencimento('15');
+      setTodayDate();
+      document.getElementById('form-mode-badge').innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Registro Equipe de Ação';
+      document.getElementById('form-mode-title').textContent = 'Novo Preenchimento de Associado';
+      document.getElementById('form-mode-subtitle').textContent = 'Preencha os campos abaixo para gravar na planilha oficial.';
+      document.getElementById('btn-submit-label').textContent = 'Salvar e Automatizar na Planilha';
+      updateLiveFormAutomation();
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const consultor = (document.getElementById('input-consultor')?.value || 'IVANILDO ALMEIDA').trim().toUpperCase() || 'IVANILDO ALMEIDA';
+      const associado = (document.getElementById('input-associado')?.value || '').trim();
+      const contato = (document.getElementById('input-contato')?.value || '').trim();
+      const vencimento = (document.getElementById('input-vencimento')?.value || '15').trim();
+      const status = (document.getElementById('input-status')?.value || 'Em dia').trim();
+      const valoresAdicionais = parseCurrency(document.getElementById('input-valores')?.value || '0,00');
+      let cancelamento = (document.getElementById('input-cancelamento')?.value || '').trim() || '-';
+      if (status === 'Cancelado' && cancelamento === '-') {
+        cancelamento = new Date().toLocaleDateString('pt-BR');
+      }
+
+      const rawDate = document.getElementById('input-inicio')?.value || '';
+      const dataInicio = rawDate ? rawDate.split('-').reverse().join('/') : new Date().toLocaleDateString('pt-BR');
+
+      if (!associado) {
+        showToast('Informe o nome completo do associado.', 'warning');
+        return;
+      }
+
+      const editIdRaw = document.getElementById('form-edit-id')?.value || '';
+      const sheetRowRaw = document.getElementById('form-sheet-row')?.value || '';
+      let savedRecord = null;
+      let originalAssociado = associado;
+
+      if (editIdRaw) {
+        const idx = records.findIndex(r => String(r.id) === String(editIdRaw));
+        if (idx !== -1) {
+          originalAssociado = records[idx].associado;
+          records[idx] = {
+            ...records[idx],
+            consultor,
+            associado,
+            contato,
+            vencimento,
+            status,
+            valoresAdicionais,
+            cancelamento,
+            dataInicio
+          };
+          savedRecord = records[idx];
+        }
+      }
+
+      if (!savedRecord) {
+        const nextId = records.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1;
+        const nextSheetRow = sheetRowRaw
+          ? Number(sheetRowRaw)
+          : records.reduce((max, r) => Math.max(max, Number(r.sheetRow) || 6), 6) + 1;
+
+        savedRecord = {
+          id: nextId,
+          sheetRow: nextSheetRow,
+          consultor,
+          associado,
+          contato,
+          vencimento,
+          status,
+          valoresAdicionais,
+          cancelamento,
+          dataInicio
+        };
+        records.push(savedRecord);
+        await notifyNewAssociateRegistration(savedRecord);
+      }
+
+      saveRecords();
+      updateAllUI();
+
+      lastSavedRowTSV = [
+        savedRecord.consultor,
+        savedRecord.associado,
+        savedRecord.contato,
+        savedRecord.vencimento,
+        savedRecord.status,
+        savedRecord.valoresAdicionais > 0 ? formatBRL(savedRecord.valoresAdicionais) : '',
+        savedRecord.cancelamento === '-' ? '' : savedRecord.cancelamento,
+        savedRecord.dataInicio
+      ].join('\t');
+
+      const summaryBox = document.getElementById('last-submission-box');
+      const summaryText = document.getElementById('submission-summary-text');
+      const webhookWarning = document.getElementById('webhook-missing-warning');
+
+      if (summaryText) {
+        summaryText.textContent =
+          `✅ *NOVO CADASTRO - SGROUP NACIONAL*\n` +
+          `• *Consultor:* ${savedRecord.consultor}\n` +
+          `• *Associado:* ${savedRecord.associado}\n` +
+          `• *Contato:* ${savedRecord.contato}\n` +
+          `• *Vencimento:* Dia ${savedRecord.vencimento}\n` +
+          `• *Status:* ${savedRecord.status}\n` +
+          `• *Adicional:* ${savedRecord.valoresAdicionais > 0 ? formatBRL(savedRecord.valoresAdicionais) : 'Sem adicional'}\n` +
+          `• *Início:* ${savedRecord.dataInicio}`;
+      }
+      if (summaryBox) summaryBox.classList.remove('hidden');
+
+      const webhookUrl = getActiveWebhookUrl();
+      if (webhookWarning) {
+        if (!webhookUrl) webhookWarning.classList.remove('hidden');
+        else webhookWarning.classList.add('hidden');
+      }
+
+      const btnLabel = document.getElementById('btn-submit-label');
+      if (btnLabel) btnLabel.textContent = 'Sincronizando com a Planilha...';
+
+      const sent = await pushRecordToGoogleSheets(savedRecord, 'upsert', originalAssociado);
+
+      if (sent) {
+        await new Promise(resolve => setTimeout(resolve, 900));
+        await syncFromGoogleSheets(true);
+      }
+
+      resetForm();
+
+      if (sent) {
+        showToast(`Salvo e sincronizado com a planilha: ${savedRecord.associado}!`, 'success');
+      } else {
+        showToast(`Salvo no painel! Verifique a conexão ou fila offline.`, 'warning');
+      }
+    }
+
+    async function processAutomationQueue() {
+      const webhookUrl = getActiveWebhookUrl();
+      if (!webhookUrl || !navigator.onLine || automationQueue.length === 0) return;
+
+      const remaining = [];
+      for (const item of automationQueue) {
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(item)
+          });
+        } catch (err) {
+          remaining.push(item);
+        }
+      }
+      automationQueue = remaining;
+      saveAutomationQueue();
+    }
+
+    function prepareNewCadastro() {
+      resetForm();
+      switchTab('cadastro');
+    }
+
+    function selectVencimento(day) {
+      document.getElementById('input-vencimento').value = String(day);
+      document.querySelectorAll('.venc-btn').forEach(btn => {
+        if (btn.textContent.trim() === String(day)) {
+          btn.className = 'venc-btn active py-2.5 rounded-xl border border-sgroup-gold bg-sgroup-gold/20 text-xs font-extrabold text-sgroup-goldLight transition';
+        } else {
+          btn.className = 'venc-btn py-2.5 rounded-xl border border-white/15 bg-sgroup-dark text-xs font-bold text-slate-300 hover:border-sgroup-gold transition';
+        }
+      });
+      updateLiveFormAutomation();
+    }
+
+    function toggleCancelamentoField() {
+      const status = document.getElementById('input-status').value;
+      const cancelInput = document.getElementById('input-cancelamento');
+      if (status === 'Cancelado' && (!cancelInput.value || cancelInput.value === '-')) {
+        cancelInput.value = new Date().toLocaleDateString('pt-BR');
+      }
+      updateLiveFormAutomation();
+    }
+
+    function updateLiveFormAutomation() {
+      const previewBody = document.getElementById('live-row-preview-body');
+      const impactBadge = document.getElementById('live-kpi-impact');
+      if (!previewBody) return;
+
+      const consultor = (document.getElementById('input-consultor')?.value || 'IVANILDO ALMEIDA').trim().toUpperCase() || 'IVANILDO ALMEIDA';
+      const associado = (document.getElementById('input-associado')?.value || '').trim() || '(Aguardando nome...)';
+      const contato = (document.getElementById('input-contato')?.value || '').trim() || '-';
+      const vencimento = document.getElementById('input-vencimento')?.value || '15';
+      const status = document.getElementById('input-status')?.value || 'Em dia';
+      const adicionalNum = parseCurrency(document.getElementById('input-valores')?.value || '0,00');
+      const cancelamento = (document.getElementById('input-cancelamento')?.value || '').trim() || '-';
+      const rawDate = document.getElementById('input-inicio')?.value || '';
+      const dataInicio = rawDate ? rawDate.split('-').reverse().join('/') : new Date().toLocaleDateString('pt-BR');
+      const isEditing = Boolean(document.getElementById('form-edit-id')?.value);
+
+      previewBody.innerHTML = `
+        <tr class="divide-x divide-white/10">
+          <td class="py-2 px-2.5 text-slate-200">${escapeHtml(consultor)}</td>
+          <td class="py-2 px-2.5 font-bold text-sgroup-goldLight">${escapeHtml(associado)}</td>
+          <td class="py-2 px-2.5 text-emerald-300">${escapeHtml(contato)}</td>
+          <td class="py-2 px-2.5 font-bold">Dia ${escapeHtml(vencimento)}</td>
+          <td class="py-2 px-2.5">${escapeHtml(status)}</td>
+          <td class="py-2 px-2.5 font-bold text-sgroup-goldLight">${formatBRL(adicionalNum)}</td>
+          <td class="py-2 px-2.5 text-slate-400">${escapeHtml(cancelamento)}</td>
+          <td class="py-2 px-2.5 text-slate-300">${escapeHtml(dataInicio)}</td>
+        </tr>
+      `;
+
+      if (impactBadge) {
+        const deltaText = isEditing ? 'Atualização de registro' : '+1 Contrato';
+        impactBadge.textContent = `${deltaText} • ${status} • +${formatBRL(adicionalNum)}`;
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO DE CALENDÁRIO & ALERTAS FUTUROS (NUNCA RETROATIVOS)
+    // =========================================================================
+    function getTodayMidnight() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function formatDateInputISO(dateObj) {
+      const yyyy = dateObj.getFullYear();
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    // Calcula sempre a próxima ocorrência FUTURA (ou hoje) de um dia de vencimento
+    function getNextFutureDueInfo(dueDayNum, baseDate = getTodayMidnight()) {
+      const baseMidnight = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const dueDay = Number(dueDayNum) || 15;
+
+      let targetYear = baseMidnight.getFullYear();
+      let targetMonth = baseMidnight.getMonth();
+
+      // Ajusta para o último dia válido do mês caso o mês não tenha dia 30 (ex: fevereiro)
+      let daysInTargetMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+      let candidateDate = new Date(targetYear, targetMonth, Math.min(dueDay, daysInTargetMonth));
+
+      // Se a data já passou (retroativa), avança obrigatoriamente para o próximo mês futuro
+      if (candidateDate < baseMidnight) {
+        targetMonth += 1;
+        if (targetMonth > 11) {
+          targetMonth = 0;
+          targetYear += 1;
+        }
+        daysInTargetMonth = new Date(targetYear, targetMonth + 1, 0).getDate();
+        candidateDate = new Date(targetYear, targetMonth, Math.min(dueDay, daysInTargetMonth));
+      }
+
+      const diffMs = candidateDate.getTime() - baseMidnight.getTime();
+      const daysRemaining = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      return {
+        dueDate: candidateDate,
+        dueDateStr: candidateDate.toLocaleDateString('pt-BR'),
+        dateKey: formatDateInputISO(candidateDate),
+        daysRemaining,
+        month: targetMonth,
+        year: targetYear
+      };
+    }
+
+    function initCalendarDates() {
+      refDate = getTodayMidnight();
+      calendarViewDate = new Date(refDate.getFullYear(), refDate.getMonth(), 1);
+      const dateInput = document.getElementById('calendar-ref-date');
+      if (dateInput) {
+        const todayISO = formatDateInputISO(refDate);
+        dateInput.min = todayISO; // Impede seleção de data retroativa no calendário
+        dateInput.value = todayISO;
+      }
+      const tomorrow = new Date(refDate);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      selectedCalendarDay = tomorrow.getDate();
+      calendarViewDate = new Date(tomorrow.getFullYear(), tomorrow.getMonth(), 1);
+    }
+
+    function handleRefDateChange() {
+      const val = document.getElementById('calendar-ref-date')?.value;
+      if (!val) return;
+      const [y, m, d] = val.split('-').map(Number);
+      const chosen = new Date(y, m - 1, d);
+      const todayMidnight = getTodayMidnight();
+
+      // Garante que a data base nunca seja retroativa ao dia atual
+      if (chosen < todayMidnight) {
+        refDate = todayMidnight;
+        const dateInput = document.getElementById('calendar-ref-date');
+        if (dateInput) dateInput.value = formatDateInputISO(todayMidnight);
+        showToast('Lembretes de boleto são apenas futuros. Data ajustada para hoje.', 'info');
+      } else {
+        refDate = chosen;
+      }
+
+      const tomorrow = new Date(refDate);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      selectedCalendarDay = tomorrow.getDate();
+      calendarViewDate = new Date(tomorrow.getFullYear(), tomorrow.getMonth(), 1);
+      renderCalendarModule();
+    }
+
+    function resetRefDateToToday() {
+      initCalendarDates();
+      renderCalendarModule();
+      showToast('Calendário sincronizado com a data atual.', 'info');
+    }
+
+    function changeCalendarMonth(delta) {
+      const todayMidnight = getTodayMidnight();
+      const minMonth = new Date(todayMidnight.getFullYear(), todayMidnight.getMonth(), 1);
+      const nextView = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + delta, 1);
+      if (nextView < minMonth) {
+        calendarViewDate = minMonth;
+        showToast('Exibindo apenas meses atuais e futuros.', 'info');
+      } else {
+        calendarViewDate = nextView;
+      }
+      renderCalendarModule();
+    }
+
+    function selectCalendarDay(day) {
+      selectedCalendarDay = Number(day);
+      const nextDue = getNextFutureDueInfo(selectedCalendarDay, refDate);
+      calendarViewDate = new Date(nextDue.year, nextDue.month, 1);
+      renderCalendarModule();
+    }
+
+    function toggleBoletoSent(recordId, dateKey) {
+      const key = `${recordId}_${dateKey}`;
+      sentBoletosMap[key] = !sentBoletosMap[key];
+      try {
+        localStorage.setItem('sgroup_sent_boletos', JSON.stringify(sentBoletosMap));
+      } catch (e) {}
+      renderCalendarModule();
+      showToast(sentBoletosMap[key] ? 'Boleto marcado como enviado!' : 'Marcação de envio removida.', 'success');
+    }
+
+    function buildBoletoWhatsAppUrl(rec, dueDateFormatted, daysRemaining = 1) {
+      const cleanPhone = (rec.contato || '').replace(/\D/g, '');
+      const prazoTexto = daysRemaining === 0
+        ? `vence *hoje, dia ${dueDateFormatted}*`
+        : daysRemaining === 1
+          ? `vence *amanhã, dia ${dueDateFormatted}*`
+          : `tem vencimento futuro programado para o dia *${dueDateFormatted}*`;
+      const msg = `Olá, *${rec.associado}*! Tudo bem?\n\nAqui é da equipe do consultor *${rec.consultor}* (*SGroup Nacional*). Passando para lembrar que a sua mensalidade ${prazoTexto}.\nQualquer dúvida, estou à disposição!`;
+      return `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function populateCalendarConsultorOptions() {
+      const selectEl = document.getElementById('calendar-consultor-filter');
+      if (!selectEl) return;
+      const currentVal = selectEl.value || 'TODOS';
+      const consultores = [...new Set(records.map(r => (r.consultor || '').trim().toUpperCase()).filter(Boolean))].sort();
+      selectEl.innerHTML = `<option value="TODOS">Todos os Consultores</option>` +
+        consultores.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      selectEl.value = consultores.includes(currentVal) ? currentVal : 'TODOS';
+    }
+
+    function renderCalendarModule() {
+      populateCalendarConsultorOptions();
+      const todayMidnight = getTodayMidnight();
+      if (refDate < todayMidnight) {
+        refDate = todayMidnight;
+      }
+
+      const selectedConsultor = document.getElementById('calendar-consultor-filter')?.value || 'TODOS';
+      const activeRecords = records
+        .filter(r => {
+          if (r.status === 'Cancelado') return false;
+          if (selectedConsultor !== 'TODOS' && (r.consultor || '').trim().toUpperCase() !== selectedConsultor) return false;
+          return true;
+        })
+        .map(r => ({
+          ...r,
+          futureDue: getNextFutureDueInfo(r.vencimento, refDate)
+        }))
+        .sort((a, b) => a.futureDue.daysRemaining - b.futureDue.daysRemaining);
+
+      const tomorrow = new Date(refDate);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowDay = tomorrow.getDate();
+      const tomorrowStr = tomorrow.toLocaleDateString('pt-BR');
+      const dateKey = formatDateInputISO(tomorrow);
+
+      // Filtra estritamente vencimentos futuros (amanhã)
+      const tomorrowClients = activeRecords.filter(r => r.futureDue.daysRemaining === 1);
+
+      // Atualiza Banner Global e Badges
+      const banner = document.getElementById('global-due-alert-banner');
+      const badgeDesk = document.getElementById('badge-desk-alerta');
+      const badgeMob = document.getElementById('badge-mob-alerta');
+
+      if (tomorrowClients.length > 0) {
+        if (banner) banner.classList.remove('hidden');
+        const labelEl = document.getElementById('banner-tomorrow-label');
+        const titleEl = document.getElementById('banner-alert-title');
+        if (labelEl) labelEl.textContent = `Vencimento Amanhã (${tomorrowStr})`;
+        if (titleEl) titleEl.textContent = `${tomorrowClients.length} associado(s) vencendo amanhã (Dia ${tomorrowDay})!`;
+        if (badgeDesk) {
+          badgeDesk.textContent = tomorrowClients.length;
+          badgeDesk.classList.remove('hidden');
+        }
+        if (badgeMob) {
+          badgeMob.textContent = tomorrowClients.length;
+          badgeMob.classList.remove('hidden');
+        }
+      } else {
+        if (banner) banner.classList.add('hidden');
+        if (badgeDesk) badgeDesk.classList.add('hidden');
+        if (badgeMob) badgeMob.classList.add('hidden');
+      }
+
+      const tomorrowCountPill = document.getElementById('tomorrow-count-pill');
+      const tomorrowSubtitle = document.getElementById('tomorrow-subtitle');
+      const tomorrowList = document.getElementById('tomorrow-clients-list');
+
+      if (tomorrowCountPill) tomorrowCountPill.textContent = `${tomorrowClients.length} cliente(s)`;
+      if (tomorrowSubtitle) tomorrowSubtitle.textContent = `Clientes vencendo amanhã (${tomorrowStr} • Dia ${tomorrowDay}):`;
+
+      if (tomorrowList) {
+        if (tomorrowClients.length === 0) {
+          const nextUpcoming = activeRecords[0];
+          const nextHint = nextUpcoming
+            ? ` Próximo vencimento futuro da carteira: <strong>${escapeHtml(nextUpcoming.associado)}</strong> em <strong>${nextUpcoming.futureDue.dueDateStr}</strong> (em ${nextUpcoming.futureDue.daysRemaining} dia${nextUpcoming.futureDue.daysRemaining === 1 ? '' : 's'}).`
+            : '';
+          tomorrowList.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-sgroup-dark/70 border border-white/10 text-xs text-slate-400">Nenhum associado vence amanhã (${tomorrowStr}).${nextHint}</div>`;
+        } else {
+          tomorrowList.innerHTML = tomorrowClients.map(rec => {
+            const isSent = Boolean(sentBoletosMap[`${rec.id}_${dateKey}`]);
+            const waUrl = buildBoletoWhatsAppUrl(rec, rec.futureDue.dueDateStr, 1);
+            return `
+              <div class="p-4 rounded-xl bg-sgroup-dark/90 border ${isSent ? 'border-emerald-500/40' : 'border-amber-400/40'} flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sgroup-gold/15 border border-sgroup-gold/30 text-[10px] font-extrabold text-sgroup-goldLight mb-1">
+                      <i class="fa-solid fa-user-tie"></i> ${escapeHtml(rec.consultor)}
+                    </span>
+                    <h4 class="font-bold text-sm text-white">${escapeHtml(rec.associado)}</h4>
+                    <p class="text-[11px] text-slate-400">${escapeHtml(rec.contato)} • Venc. ${rec.futureDue.dueDateStr}</p>
+                  </div>
+                  ${getStatusBadgeHTML(rec.status)}
+                </div>
+                <div class="flex items-center gap-2">
+                  <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar Boleto
+                  </a>
+                  <button onclick="toggleBoletoSent(${rec.id}, '${dateKey}')" class="py-2 px-3 rounded-lg ${isSent ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-white/10 text-slate-200'} text-xs font-bold transition">
+                    ${isSent ? '✓ Enviado' : 'Marcar Enviado'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Renderizar Grade Mensal do Calendário (Somente datas presentes e futuras)
+      const monthTitle = document.getElementById('calendar-month-title');
+      const gridDays = document.getElementById('calendar-grid-days');
+      if (monthTitle && gridDays) {
+        const monthLabel = calendarViewDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+        monthTitle.textContent = monthLabel;
+
+        const year = calendarViewDate.getFullYear();
+        const month = calendarViewDate.getMonth();
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        let cells = '';
+        for (let b = 0; b < firstWeekday; b++) {
+          cells += `<div class="p-2"></div>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const cellDate = new Date(year, month, d);
+          const isPast = cellDate < refDate;
+          // Conta associados cujo próximo vencimento futuro cai exatamente nesta data (ano/mês/dia)
+          const dueCount = isPast
+            ? 0
+            : activeRecords.filter(r =>
+                r.futureDue.dueDate.getFullYear() === year &&
+                r.futureDue.dueDate.getMonth() === month &&
+                r.futureDue.dueDate.getDate() === d
+              ).length;
+
+          const isSelected = d === selectedCalendarDay;
+          const isTomorrow = d === tomorrowDay && month === tomorrow.getMonth() && year === tomorrow.getFullYear();
+          const isToday = d === refDate.getDate() && month === refDate.getMonth() && year === refDate.getFullYear();
+
+          if (isPast) {
+            cells += `
+              <div class="p-2 rounded-xl border border-white/5 bg-black/30 text-center opacity-35 cursor-not-allowed" title="Data passada (lembretes são apenas futuros)">
+                <span class="text-xs block text-slate-500 line-through">${d}</span>
+                <span class="block h-3"></span>
+              </div>
+            `;
+          } else {
+            cells += `
+              <button onclick="selectCalendarDay(${d})" class="p-2 rounded-xl border text-center transition relative ${isSelected ? 'bg-gold-gradient text-sgroup-dark border-sgroup-gold font-extrabold shadow-gold' : isTomorrow ? 'bg-amber-500/20 border-amber-400 text-amber-200 font-bold' : isToday ? 'bg-sky-500/20 border-sky-400/60 text-sky-200 font-bold' : 'bg-sgroup-dark/80 border-white/10 text-slate-200 hover:border-sgroup-gold/40'}">
+                <span class="text-xs block">${d}</span>
+                ${dueCount > 0 ? `<span class="mt-0.5 inline-block px-1.5 rounded-full text-[9px] font-extrabold ${isSelected ? 'bg-sgroup-dark text-sgroup-goldLight' : 'bg-sgroup-gold/25 text-sgroup-goldLight'}">${dueCount}</span>` : '<span class="block h-3"></span>'}
+              </button>
+            `;
+          }
+        }
+        gridDays.innerHTML = cells;
+      }
+
+      // Renderizar Lista Sincronizada por Associado (Próximo Vencimento Futuro)
+      const selTitle = document.getElementById('selected-day-title');
+      const selCount = document.getElementById('selected-day-count');
+      const selList = document.getElementById('selected-day-list');
+      const nextDueForSelected = getNextFutureDueInfo(selectedCalendarDay, refDate);
+      const dayRecords = activeRecords.filter(r => Number(r.vencimento) === selectedCalendarDay);
+
+      if (selTitle) selTitle.textContent = `Vencimento Dia ${selectedCalendarDay} (${nextDueForSelected.dueDateStr})`;
+      if (selCount) selCount.textContent = `${dayRecords.length} associado(s)`;
+      if (selList) {
+        if (dayRecords.length === 0) {
+          selList.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Nenhum associado vence no dia ${selectedCalendarDay} (${nextDueForSelected.dueDateStr}).</p>`;
+        } else {
+          selList.innerHTML = dayRecords.map(rec => {
+            const info = rec.futureDue;
+            const waUrl = buildBoletoWhatsAppUrl(rec, info.dueDateStr, info.daysRemaining);
+            const countdownBadge = info.daysRemaining === 0
+              ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-extrabold">Vence Hoje</span>`
+              : info.daysRemaining === 1
+                ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-extrabold">Amanhã (1 dia)</span>`
+                : `<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 text-[10px] font-bold">Em ${info.daysRemaining} dias (${info.dueDateStr})</span>`;
+
+            return `
+              <div class="p-3 rounded-xl bg-sgroup-dark/90 border border-white/10 flex items-center justify-between gap-2">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-sgroup-gold/15 text-[10px] font-extrabold text-sgroup-goldLight">
+                      <i class="fa-solid fa-user-tie"></i> ${escapeHtml(rec.consultor)}
+                    </span>
+                    ${countdownBadge}
+                  </div>
+                  <h4 class="text-xs font-bold text-white truncate">${escapeHtml(rec.associado)}</h4>
+                  <p class="text-[11px] text-slate-400 truncate">${escapeHtml(rec.contato)} • ${escapeHtml(rec.status)}</p>
+                </div>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shrink-0">
+                  <i class="fa-brands fa-whatsapp mr-1"></i> Lembrar
+                </a>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function triggerDailyTomorrowNotification() {
+      if (!notifSettings.syncEnabled || !notifSettings.notifyDue) return;
+
+      // Garante que o disparo de notificação use sempre a data atual real (nunca retroativa)
+      const todayMidnight = getTodayMidnight();
+      const todayKey = formatDateInputISO(todayMidnight);
+      const tomorrow = new Date(todayMidnight);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toLocaleDateString('pt-BR');
+      const tomorrowKey = formatDateInputISO(tomorrow);
+
+      const scopedRecords = records
+        .filter(r => {
+          if (r.status === 'Cancelado') return false;
+          if (notifSettings.consultorScope !== 'TODOS' && (r.consultor || '').trim().toUpperCase() !== notifSettings.consultorScope) return false;
+          return true;
+        })
+        .map(r => ({
+          ...r,
+          futureDue: getNextFutureDueInfo(r.vencimento, todayMidnight)
+        }));
+
+      // Somente boletos futuros: amanhã (daysRemaining === 1) e hoje (daysRemaining === 0)
+      const tomorrowClients = scopedRecords.filter(r => r.futureDue.daysRemaining === 1);
+      const todayClients = scopedRecords.filter(r => r.futureDue.daysRemaining === 0);
+
+      if (tomorrowClients.length > 0) {
+        const unnotified = tomorrowClients.filter(rec => !notifiedBillsMap[`${rec.id}_${tomorrowKey}`]);
+        if (unnotified.length > 0) {
+          const dueDay = tomorrow.getDate();
+          showToast(`Lembrete futuro: ${unnotified.length} associado(s) vencem amanhã (${tomorrowStr}).`, 'warning');
+          const namesPreview = unnotified.slice(0, 3).map(c => `${c.associado} (${c.consultor})`).join(', ');
+          const extraText = unnotified.length > 3 ? ` e +${unnotified.length - 3}` : '';
+          sendDeviceNotification({
+            title: `Boleto Futuro • Vence Amanhã (${tomorrowStr})`,
+            body: `${unnotified.length} associado(s) com vencimento dia ${dueDay}: ${namesPreview}${extraText}.`,
+            tag: `sgroup-boletos-${tomorrowKey}`,
+            url: '#calendario'
+          });
+
+          unnotified.forEach(rec => {
+            notifiedBillsMap[`${rec.id}_${tomorrowKey}`] = true;
+          });
+          try {
+            localStorage.setItem(NOTIFIED_BILLS_KEY, JSON.stringify(notifiedBillsMap));
+          } catch (e) {}
+        }
+      }
+
+      if (todayClients.length > 0) {
+        const unnotifiedToday = todayClients.filter(rec => !notifiedBillsMap[`hoje_${rec.id}_${todayKey}`]);
+        if (unnotifiedToday.length > 0) {
+          const dueDay = todayMidnight.getDate();
+          const namesPreview = unnotifiedToday.slice(0, 3).map(c => c.associado).join(', ');
+          const extraText = unnotifiedToday.length > 3 ? ` e +${unnotifiedToday.length - 3}` : '';
+          sendDeviceNotification({
+            title: `Boleto Vencendo Hoje • Dia ${dueDay}`,
+            body: `${unnotifiedToday.length} boleto(s) vencem hoje (${todayMidnight.toLocaleDateString('pt-BR')}): ${namesPreview}${extraText}.`,
+            tag: `sgroup-boletos-hoje-${todayKey}`,
+            url: '#calendario'
+          });
+          unnotifiedToday.forEach(rec => {
+            notifiedBillsMap[`hoje_${rec.id}_${todayKey}`] = true;
+          });
+          try {
+            localStorage.setItem(NOTIFIED_BILLS_KEY, JSON.stringify(notifiedBillsMap));
+          } catch (e) {}
+        }
+      }
+    }
+
+    // =========================================================================
+    // CONFIGURAÇÕES DE SINCRONIA & NOTIFICAÇÕES NO SISTEMA DO CELULAR
+    // =========================================================================
+    function loadNotificationSettings() {
+      try {
+        const raw = localStorage.getItem(NOTIF_SETTINGS_KEY);
+        if (raw) {
+          notifSettings = { ...notifSettings, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      renderSettingsUI();
+    }
+
+    function saveNotificationSettings() {
+      const syncEl = document.getElementById('cfg-sync-enabled');
+      const intervalEl = document.getElementById('cfg-sync-interval');
+      const newEl = document.getElementById('cfg-notify-new');
+      const dueEl = document.getElementById('cfg-notify-due');
+      const scopeEl = document.getElementById('cfg-consultor-scope');
+      const topicEl = document.getElementById('cfg-push-topic');
+
+      notifSettings = {
+        syncEnabled: syncEl ? syncEl.checked : true,
+        intervalMs: intervalEl ? Number(intervalEl.value) : 30000,
+        notifyNew: newEl ? newEl.checked : true,
+        notifyDue: dueEl ? dueEl.checked : true,
+        consultorScope: scopeEl ? scopeEl.value : 'TODOS',
+        pushTopic: (topicEl?.value || 'sgroup-nacional-equipe-acao-2026').trim().replace(/[^a-zA-Z0-9_-]/g, '-')
+      };
+
+      try {
+        localStorage.setItem(NOTIF_SETTINGS_KEY, JSON.stringify(notifSettings));
+      } catch (e) {}
+
+      startSilentAutoSync();
+      connectPushStreamListener();
+      updateNotificationPermissionUI();
+      showToast(
+        notifSettings.syncEnabled
+          ? 'Sincronia automática e notificações Push salvas!'
+          : 'Sincronia automática pausada.',
+        notifSettings.syncEnabled ? 'success' : 'info'
+      );
+
+      if (notifSettings.syncEnabled) {
+        triggerDailyTomorrowNotification();
+      }
+    }
+
+    function renderSettingsUI() {
+      const syncEl = document.getElementById('cfg-sync-enabled');
+      const intervalEl = document.getElementById('cfg-sync-interval');
+      const newEl = document.getElementById('cfg-notify-new');
+      const dueEl = document.getElementById('cfg-notify-due');
+      const scopeEl = document.getElementById('cfg-consultor-scope');
+      const topicEl = document.getElementById('cfg-push-topic');
+
+      if (syncEl) syncEl.checked = Boolean(notifSettings.syncEnabled);
+      if (intervalEl) intervalEl.value = String(notifSettings.intervalMs || 30000);
+      if (newEl) newEl.checked = Boolean(notifSettings.notifyNew);
+      if (dueEl) dueEl.checked = Boolean(notifSettings.notifyDue);
+      if (topicEl) topicEl.value = notifSettings.pushTopic || 'sgroup-nacional-equipe-acao-2026';
+
+      if (scopeEl) {
+        const consultores = [...new Set(records.map(r => (r.consultor || '').trim().toUpperCase()).filter(Boolean))].sort();
+        scopeEl.innerHTML = `<option value="TODOS">Toda a Equipe de Ação</option>` +
+          consultores.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        scopeEl.value = consultores.includes(notifSettings.consultorScope) ? notifSettings.consultorScope : 'TODOS';
+      }
+
+      updateNotificationPermissionUI();
+    }
+
+    function copyPushTopicUrl() {
+      const topic = notifSettings.pushTopic || 'sgroup-nacional-equipe-acao-2026';
+      copyTextFallback(topic, `Tópico Push "${topic}" copiado!`);
+    }
+
+    async function runManualSyncAndBillCheck() {
+      const lbl = document.getElementById('cfg-last-check-label');
+      if (lbl) lbl.textContent = 'Verificando planilha e vencimentos...';
+      await syncFromGoogleSheets(false);
+      triggerDailyTomorrowNotification();
+      const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      if (lbl) lbl.textContent = `Última verificação concluída às ${now}.`;
+    }
+
+    async function checkAndNotifySyncedChanges(previousList, nextList) {
+      if (!notifSettings.syncEnabled || !notifSettings.notifyNew) return;
+      if (!Array.isArray(previousList) || previousList.length === 0) return;
+
+      const knownKeys = new Set(
+        previousList.map(r => `${(r.associado || '').trim().toLowerCase()}|${(r.consultor || '').trim().toLowerCase()}`)
+      );
+
+      for (const rec of nextList) {
+        const key = `${(rec.associado || '').trim().toLowerCase()}|${(rec.consultor || '').trim().toLowerCase()}`;
+        if (!knownKeys.has(key)) {
+          if (notifSettings.consultorScope === 'TODOS' || (rec.consultor || '').trim().toUpperCase() === notifSettings.consultorScope) {
+            await notifyNewAssociateRegistration(rec);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // NOTIFICAÇÕES PUSH NO APARELHO (SERVICE WORKER + PUSH STREAM MULTI-DEVICE)
+    // =========================================================================
+    async function notifyNewAssociateRegistration(rec) {
+      if (!notifSettings.syncEnabled || !notifSettings.notifyNew || !rec) return;
+      if (notifSettings.consultorScope !== 'TODOS' && (rec.consultor || '').trim().toUpperCase() !== notifSettings.consultorScope) return;
+      await sendDeviceNotification({
+        title: `Novo Cadastro • ${rec.associado}`,
+        body: `Consultor: ${rec.consultor} • Vencimento: Dia ${rec.vencimento} (${rec.status})`,
+        tag: `sgroup-new-${rec.id || Date.now()}`,
+        url: '#dashboard'
+      });
+    }
+
+    // =========================================================================
+    // NOTIFICAÇÕES PUSH NO APARELHO (SERVICE WORKER + PUSH STREAM MULTI-DEVICE)
+    // =========================================================================
+    async function registerNotificationServiceWorker() {
+      if (!('serviceWorker' in navigator)) return null;
+      try {
+        const swCode = `
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('push', (event) => {
+            let data = { title: 'SGroup Nacional', body: 'Nova atualização na Equipe de Ação.' };
+            try {
+              if (event.data) data = event.data.json();
+            } catch (e) {
+              if (event.data) data.body = event.data.text();
+            }
+            event.waitUntil(
+              self.registration.showNotification(data.title || 'SGroup Nacional', {
+                body: data.body || '',
+                tag: data.tag || 'sgroup-push',
+                renotify: true,
+                requireInteraction: true,
+                vibrate: [220, 100, 220, 100, 280],
+                data: { url: data.url || './' }
+              })
+            );
+          });
+          self.addEventListener('notificationclick', (event) => {
+            event.notification.close();
+            event.waitUntil(
+              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+                for (const client of clientList) {
+                  if ('focus' in client) return client.focus();
+                }
+                if (self.clients.openWindow) return self.clients.openWindow('./');
+              })
+            );
+          });
+        `;
+        const dataUri = 'data:application/javascript;base64,' + btoa(unescape(encodeURIComponent(swCode)));
+        const reg = await navigator.serviceWorker.register(dataUri);
+        serviceWorkerRegistration = reg;
+        return reg;
+      } catch (err) {
+        try {
+          const blob = new Blob([`self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window'}).then(c=>c[0]?c[0].focus():self.clients.openWindow('./')));});`], { type: 'application/javascript' });
+          const reg = await navigator.serviceWorker.register(URL.createObjectURL(blob));
+          serviceWorkerRegistration = reg;
+          return reg;
+        } catch (e2) {
+          return null;
+        }
+      }
+    }
+
+    function connectPushStreamListener() {
+      if (pushEventSource) {
+        try { pushEventSource.close(); } catch (e) {}
+        pushEventSource = null;
+      }
+      const badge = document.getElementById('cfg-push-stream-badge');
+      if (!notifSettings.syncEnabled || !notifSettings.pushTopic) {
+        if (badge) {
+          badge.textContent = 'Pausado';
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 border border-slate-500/30';
+        }
+        return;
+      }
+      try {
+        const topic = encodeURIComponent(notifSettings.pushTopic);
+        pushEventSource = new EventSource(`https://ntfy.sh/${topic}/sse`);
+        pushEventSource.onopen = () => {
+          if (badge) {
+            badge.textContent = 'Push Ativo';
+            badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          }
+        };
+        pushEventSource.onmessage = async (event) => {
+          try {
+            const payload = JSON.parse(event.data);
+            if (payload && payload.event === 'message' && payload.message) {
+              const title = payload.title || 'SGroup Nacional • Equipe de Ação';
+              const tag = payload.id ? `sgroup-remote-${payload.id}` : 'sgroup-remote-push';
+              await showNativeSystemPush({ title, body: payload.message, tag, url: './' });
+              syncFromGoogleSheets(true);
+            }
+          } catch (err) {}
+        };
+      } catch (e) {}
+    }
+
+    async function publishRemotePushMessage({ title, body, priority = 'high' }) {
+      if (!notifSettings.syncEnabled || !notifSettings.pushTopic || !navigator.onLine) return;
+      try {
+        const topic = encodeURIComponent(notifSettings.pushTopic);
+        await fetch(`https://ntfy.sh/${topic}`, {
+          method: 'POST',
+          headers: {
+            'Title': title,
+            'Priority': priority,
+            'Tags': 'bell,moneybag'
+          },
+          body
+        });
+      } catch (e) {}
+    }
+
+    function updateNotificationPermissionUI() {
+      const labelEl = document.getElementById('notif-status-label');
+      const iconEl = document.getElementById('notif-status-icon');
+      const mobIconEl = document.getElementById('notif-mob-icon');
+      const cfgBadgeEl = document.getElementById('cfg-perm-badge');
+
+      if (!('Notification' in window)) {
+        if (labelEl) labelEl.textContent = 'Alertas no App Ativos';
+        if (iconEl) iconEl.className = 'fa-solid fa-bell text-sgroup-gold';
+        if (mobIconEl) mobIconEl.className = 'fa-solid fa-bell text-sgroup-gold';
+        if (cfgBadgeEl) {
+          cfgBadgeEl.textContent = 'Ativo no App';
+          cfgBadgeEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        }
+        return;
+      }
+
+      if (Notification.permission === 'granted') {
+        if (labelEl) labelEl.textContent = 'Notificações Ativas';
+        if (iconEl) iconEl.className = 'fa-solid fa-bell text-emerald-400';
+        if (mobIconEl) mobIconEl.className = 'fa-solid fa-bell text-emerald-400';
+        if (cfgBadgeEl) {
+          cfgBadgeEl.textContent = 'Concedida no Sistema';
+          cfgBadgeEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        }
+      } else if (Notification.permission === 'denied') {
+        if (labelEl) labelEl.textContent = 'Bloqueadas no Navegador';
+        if (iconEl) iconEl.className = 'fa-solid fa-bell-slash text-rose-400';
+        if (mobIconEl) mobIconEl.className = 'fa-solid fa-bell-slash text-rose-400';
+        if (cfgBadgeEl) {
+          cfgBadgeEl.textContent = 'Bloqueada no Celular';
+          cfgBadgeEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        }
+      } else {
+        if (labelEl) labelEl.textContent = 'Ativar Notificações';
+        if (iconEl) iconEl.className = 'fa-solid fa-bell-slash text-amber-400';
+        if (mobIconEl) mobIconEl.className = 'fa-solid fa-bell text-amber-300';
+        if (cfgBadgeEl) {
+          cfgBadgeEl.textContent = 'Pendente de Permissão';
+          cfgBadgeEl.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        }
+      }
+    }
+
+    async function requestAndTestDeviceNotifications() {
+      await registerNotificationServiceWorker();
+
+      if (!('Notification' in window)) {
+        updateNotificationPermissionUI();
+        sendDeviceNotification({
+          title: 'SGroup Nacional • Push Ativo',
+          body: 'Notificações Push configuradas! Você será avisado sobre novos cadastros e boletos a vencer.',
+          tag: 'sgroup-test-notif',
+          broadcastRemote: true
+        });
+        return;
+      }
+
+      try {
+        if (Notification.permission !== 'granted') {
+          await Notification.requestPermission();
+        }
+      } catch (e) {}
+
+      updateNotificationPermissionUI();
+      sendDeviceNotification({
+        title: 'SGroup Nacional • Notificação Push Ativa',
+        body: 'Perfeito! Este celular agora recebe notificações Push de novos associados e boletos próximos do vencimento.',
+        tag: 'sgroup-test-notif',
+        broadcastRemote: true
+      });
+    }
+
+    async function showNativeSystemPush({ title, body, tag = 'sgroup-alert', url = './' }) {
+      const iconUrl = generateBrandCoverDataUrl(192);
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          const reg = serviceWorkerRegistration || (navigator.serviceWorker ? await navigator.serviceWorker.ready.catch(() => null) : null);
+          if (reg && typeof reg.showNotification === 'function') {
+            await reg.showNotification(title, {
+              body,
+              icon: iconUrl,
+              badge: iconUrl,
+              tag,
+              renotify: true,
+              requireInteraction: true,
+              vibrate: [220, 100, 220, 100, 280],
+              actions: [
+                { action: 'open', title: 'Abrir Painel' }
+              ],
+              data: { url }
+            });
+            return true;
+          }
+        } catch (err) {}
+
+        try {
+          new Notification(title, {
+            body,
+            icon: iconUrl,
+            tag,
+            renotify: true
+          });
+          return true;
+        } catch (err) {}
+      }
+
+      showToast(`${title}: ${body}`, 'info');
+      return false;
+    }
+
+    async function sendDeviceNotification({ title, body, tag = 'sgroup-alert', url = './', broadcastRemote = true }) {
+      await showNativeSystemPush({ title, body, tag, url });
+      if (broadcastRemote) {
+        publishRemotePushMessage({ title, body });
+      }
+    }
+
+    function clearDefaultCurrency(input) {
+      if (input.value === '0,00') {
+        input.value = '';
+      }
+    }
+
+    function maskCurrency(input) {
+      let raw = String(input.value || '');
+      let cleaned = raw.replace(/[^\d,\.]/g, '').replace(/\./g, ',');
+      const parts = cleaned.split(',');
+      if (parts.length > 2) {
+        cleaned = parts[0] + ',' + parts.slice(1).join('');
+      }
+      if (parts[1] && parts[1].length > 2) {
+        cleaned = parts[0] + ',' + parts[1].slice(0, 2);
+      }
+      if (input.value !== cleaned) {
+        input.value = cleaned;
+      }
+    }
+
+    function finalizeCurrency(input) {
+      const raw = String(input.value || '').trim();
+      if (!raw) {
+        input.value = '';
+        return;
+      }
+      const val = parseCurrency(raw);
+      input.value = val > 0 ? val.toFixed(2).replace('.', ',') : '';
+    }
+
+    function parseCurrency(str) {
+      if (typeof str === 'number') return isNaN(str) ? 0 : str;
+      if (!str) return 0;
+      let clean = String(str).replace(/R\$/gi, '').replace(/\s+/g, '').trim();
+      if (!clean || clean === '-') return 0;
+      if (clean.includes(',') && clean.includes('.')) {
+        clean = clean.replace(/\./g, '').replace(',', '.');
+      } else if (clean.includes(',')) {
+        clean = clean.replace(',', '.');
+      }
+      const num = parseFloat(clean);
+      return isNaN(num) ? 0 : Math.round(num * 100) / 100;
+    }
+
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // CAPA & ÍCONE DE TELA INICIAL (PWA MANIFEST + 192x192 / 512x512 HD)
+    // =========================================================================
+    function generateBrandCoverDataUrl(size = 512) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = size * 0.485;
+
+      // Fundo preto absoluto
+      ctx.fillStyle = '#030508';
+      ctx.fillRect(0, 0, size, size);
+
+      // Anel dourado metálico externo
+      const goldRingGrad = ctx.createLinearGradient(0, 0, size, size);
+      goldRingGrad.addColorStop(0, '#FFF1B8');
+      goldRingGrad.addColorStop(0.22, '#E5BE46');
+      goldRingGrad.addColorStop(0.5, '#9E7410');
+      goldRingGrad.addColorStop(0.78, '#F6DA78');
+      goldRingGrad.addColorStop(1, '#7D5A08');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = goldRingGrad;
+      ctx.fill();
+
+      // Borda interna escura do aro
+      const innerRimR = size * 0.422;
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerRimR, 0, Math.PI * 2);
+      ctx.fillStyle = '#041226';
+      ctx.fill();
+
+      // Núcleo azul royal com textura facetada / leão estilizado
+      const coreR = size * 0.405;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.clip();
+
+      const royalGrad = ctx.createRadialGradient(cx, cy * 0.72, size * 0.04, cx, cy, coreR);
+      royalGrad.addColorStop(0, '#2A8BF2');
+      royalGrad.addColorStop(0.55, '#0D4796');
+      royalGrad.addColorStop(1, '#041A3E');
+      ctx.fillStyle = royalGrad;
+      ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR * 2);
+
+      // Textura geométrica facetada de leão ao fundo
+      ctx.strokeStyle = 'rgba(135, 206, 255, 0.16)';
+      ctx.lineWidth = Math.max(1.5, size * 0.004);
+      const step = size * 0.075;
+      for (let gx = cx - coreR; gx <= cx + coreR; gx += step) {
+        ctx.beginPath();
+        ctx.moveTo(gx, cy - coreR);
+        ctx.lineTo(cx, cy + coreR * 0.25);
+        ctx.lineTo(gx + step * 0.5, cy + coreR);
+        ctx.stroke();
+      }
+      // Olhos sutis de leão no núcleo azul
+      const eyeY = cy - size * 0.055;
+      const eyeOffsetX = size * 0.082;
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(cx - eyeOffsetX, eyeY, size * 0.022, size * 0.011, -0.15, 0, Math.PI * 2);
+      ctx.ellipse(cx + eyeOffsetX, eyeY, size * 0.022, size * 0.011, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Brilho superior curvo
+      const topGloss = ctx.createLinearGradient(0, cy - coreR, 0, cy);
+      topGloss.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+      topGloss.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = topGloss;
+      ctx.fillRect(cx - coreR, cy - coreR, coreR * 2, coreR);
+      ctx.restore();
+
+      // Letra 'S' dourada em alto relevo
+      const letterGrad = ctx.createLinearGradient(cx - coreR * 0.7, cy - coreR * 0.8, cx + coreR * 0.7, cy + coreR * 0.8);
+      letterGrad.addColorStop(0, '#FFF5C8');
+      letterGrad.addColorStop(0.28, '#E7C14A');
+      letterGrad.addColorStop(0.55, '#9A700D');
+      letterGrad.addColorStop(0.82, '#F7DC79');
+      letterGrad.addColorStop(1, '#8C6509');
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.82)';
+      ctx.shadowBlur = size * 0.035;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = size * 0.018;
+
+      ctx.font = `900 ${Math.round(size * 0.63)}px "Montserrat", "Arial Black", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.lineWidth = Math.max(3, size * 0.016);
+      ctx.strokeStyle = 'rgba(255, 244, 194, 0.75)';
+      ctx.strokeText('S', cx, cy + size * 0.025);
+
+      ctx.fillStyle = letterGrad;
+      ctx.fillText('S', cx, cy + size * 0.025);
+      ctx.restore();
+
+      // Símbolo (R) registrado à direita do 'S'
+      const regX = cx + size * 0.265;
+      const regY = cy - size * 0.035;
+      const regR = size * 0.034;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(regX, regY, regR, 0, Math.PI * 2);
+      ctx.strokeStyle = '#E8C452';
+      ctx.lineWidth = Math.max(1.5, size * 0.007);
+      ctx.stroke();
+
+      ctx.fillStyle = '#E8C452';
+      ctx.font = `700 ${Math.round(size * 0.042)}px "Inter", Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('R', regX, regY + size * 0.002);
+      ctx.restore();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function setupHomeScreenCover() {
+      try {
+        const icon192 = generateBrandCoverDataUrl(192);
+        const icon512 = generateBrandCoverDataUrl(512);
+        if (!icon192 || !icon512) return;
+
+        const faviconEl = document.getElementById('dynamic-favicon');
+        const appleIconEl = document.getElementById('dynamic-apple-icon');
+        const coverImgEl = document.getElementById('cover-preview-img');
+        const manifestLinkEl = document.getElementById('dynamic-manifest');
+
+        if (faviconEl) faviconEl.href = icon192;
+        if (appleIconEl) appleIconEl.href = icon192;
+        if (coverImgEl) coverImgEl.src = icon512;
+
+        const manifestData = {
+          name: 'SGroup Nacional - Equipe de Ação',
+          short_name: 'SGroup Ação',
+          description: 'Acompanhamento, calendário de vencimentos e integração com Google Sheets da Equipe de Ação.',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#050A14',
+          theme_color: '#050A14',
+          icons: [
+            {
+              src: icon192,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: icon512,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        if (manifestLinkEl) manifestLinkEl.href = manifestUrl;
+      } catch (err) {
+        console.warn('Falha ao configurar capa PWA:', err);
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100',
+        warning: 'bg-amber-950/95 border-amber-500/50 text-amber-100',
+        info: 'bg-sgroup-navy/95 border-sgroup-gold/50 text-white'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        warning: 'fa-triangle-exclamation text-amber-400',
+        info: 'fa-circle-info text-sgroup-gold'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 p-3.5 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
+        <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupHomeScreenCover();
+      loadNotificationSettings();
+      registerNotificationServiceWorker().then(() => {
+        updateNotificationPermissionUI();
+        connectPushStreamListener();
+      });
+      loadInitialRecords();
+      loadWebhookUrl();
+      loadAutomationQueue();
+      setTodayDate();
+      initCalendarDates();
+      updateLiveFormAutomation();
+      updateAllUI();
+      renderSettingsUI();
+      triggerDailyTomorrowNotification();
+      syncFromGoogleSheets(true);
+      startSilentAutoSync();
+    });
+
+    window.addEventListener('online', () => {
+      processAutomationQueue();
+    });
+
+    // =========================================================================
+    // SINCRONIZAÇÃO BIDIRECIONAL COM GOOGLE SHEETS (APPS SCRIPT)
+    // =========================================================================
+    function updateSidebarSyncStatus(statusText, isOnline = true) {
+      const badge = document.getElementById('sidebar-sync-badge');
+      const lastSyncEl = document.getElementById('sidebar-last-sync');
+      if (badge) {
+        badge.className = isOnline
+          ? 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+          : 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}"></span> ${isOnline ? 'Conectado' : 'Modo Local'}`;
+      }
+      if (lastSyncEl && statusText) {
+        lastSyncEl.textContent = statusText;
+      }
+    }
+
+    async function pushRecordToGoogleSheets(record, action = 'upsert', originalAssociado = '') {
+      const webhookUrl = getActiveWebhookUrl();
+      const payload = {
+        action,
+        sheetId: SHEET_ID,
+        originalAssociado: originalAssociado || record.associado,
+        record: {
+          id: record.id,
+          sheetRow: record.sheetRow || '',
+          consultor: record.consultor,
+          associado: record.associado,
+          contato: record.contato,
+          vencimento: String(record.vencimento),
+          status: record.status,
+          valoresAdicionais: Number(record.valoresAdicionais) || 0,
+          cancelamento: record.cancelamento || '-',
+          dataInicio: record.dataInicio || ''
+        }
+      };
+
+      if (!webhookUrl || !navigator.onLine) {
+        automationQueue.push(payload);
+        saveAutomationQueue();
+        updateSidebarSyncStatus('Aguardando conexão para sincronizar fila.', false);
+        return false;
+      }
+
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const timeStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        updateSidebarSyncStatus(`Enviado às ${timeStr} • Equipe de Ação.`, true);
+        return true;
+      } catch (err) {
+        automationQueue.push(payload);
+        saveAutomationQueue();
+        updateSidebarSyncStatus('Salvo na fila offline (tentará novamente).', false);
+        return false;
+      }
+    }
+
+    async function syncFromGoogleSheets(silent = false) {
+      if (isSyncingNow) return;
+      const webhookUrl = getActiveWebhookUrl();
+      if (!webhookUrl || !navigator.onLine) {
+        if (!silent) showToast('Sem conexão ou URL do Apps Script configurada.', 'warning');
+        return;
+      }
+
+      isSyncingNow = true;
+      try {
+        const sep = webhookUrl.includes('?') ? '&' : '?';
+        const response = await fetch(`${webhookUrl}${sep}action=list&t=${Date.now()}`);
+        if (!response.ok) throw new Error('Falha HTTP');
+        const data = await response.json();
+        const rawRows = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : null);
+
+        if (rawRows && rawRows.length > 0) {
+          const previousSnapshot = records.map(r => ({ ...r }));
+          const mapped = rawRows
+            .filter(item => item && (item.associado || item.Associado))
+            .map((item, idx) => ({
+              id: Number(item.id) || idx + 1,
+              sheetRow: Number(item.sheetRow) || idx + 7,
+              consultor: String(item.consultor || item.Consultor || '').trim().toUpperCase(),
+              associado: String(item.associado || item.Associado || '').trim(),
+              contato: String(item.contato || item.Contato || '').trim(),
+              vencimento: String(item.vencimento || item.Vencimento || '15').replace(/\D/g, '') || '15',
+              status: String(item.status || item.Status || 'Em dia').trim() || 'Em dia',
+              valoresAdicionais: parseCurrency(item.valoresAdicionais ?? item.valores ?? 0),
+              cancelamento: String(item.cancelamento || item.Cancelamento || '-').trim() || '-',
+              dataInicio: String(item.dataInicio || item.inicio || '').trim()
+            }));
+
+          if (mapped.length > 0) {
+            records = mapped;
+            saveRecords();
+            updateAllUI();
+            await checkAndNotifySyncedChanges(previousSnapshot, records);
+            triggerDailyTomorrowNotification();
+          }
+        }
+
+        const timeStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        updateSidebarSyncStatus(`Sincronizado às ${timeStr} • Equipe de Ação.`, true);
+        if (!silent) showToast('Planilha sincronizada com sucesso!', 'success');
+      } catch (err) {
+        if (!silent) showToast('Não foi possível ler o Apps Script agora. Dados locais mantidos.', 'info');
+      } finally {
+        isSyncingNow = false;
+      }
+    }
+
+    async function syncAllLocalRecordsToSheets() {
+      const webhookUrl = getActiveWebhookUrl();
+      if (!webhookUrl) {
+        showToast('Configure a URL do Apps Script antes de enviar.', 'warning');
+        return;
+      }
+      showToast('Enviando todos os registros para a planilha...', 'info');
+      for (const rec of records) {
+        await pushRecordToGoogleSheets(rec, 'upsert', rec.associado);
+      }
+      showToast(`${records.length} registro(s) sincronizados com a planilha!`, 'success');
+    }
+
+    function startSilentAutoSync() {
+      if (autoSyncIntervalId) {
+        clearInterval(autoSyncIntervalId);
+        autoSyncIntervalId = null;
+      }
+      if (!notifSettings.syncEnabled) return;
+      const interval = Math.max(15000, Number(notifSettings.intervalMs) || 30000);
+      autoSyncIntervalId = setInterval(() => {
+        if (notifSettings.syncEnabled) {
+          processAutomationQueue();
+          syncFromGoogleSheets(true);
+          triggerDailyTomorrowNotification();
+        }
+      }, interval);
+    }
+
+    // =========================================================================
+    // PROTEÇÃO POR SENHA (PIN) DA ABA PLANILHA GOOGLE SHEETS
+    // =========================================================================
+    function getStoredPlanilhaPin() {
+      return localStorage.getItem(PLANILHA_PIN_KEY) || '2026';
+    }
+
+    function renderPlanilhaLockState() {
+      const lockScreen = document.getElementById('planilha-lock-screen');
+      const protectedContent = document.getElementById('planilha-protected-content');
+      if (!lockScreen || !protectedContent) return;
+
+      if (planilhaUnlocked) {
+        lockScreen.classList.add('hidden');
+        protectedContent.classList.remove('hidden');
+      } else {
+        lockScreen.classList.remove('hidden');
+        protectedContent.classList.add('hidden');
+        clearPlanilhaPin();
+      }
+    }
+
+    function updatePinDots() {
+      for (let i = 0; i < 6; i++) {
+        const dot = document.getElementById(`pin-dot-${i}`);
+        if (!dot) continue;
+        dot.className = i < currentDialedPin.length
+          ? 'w-3.5 h-3.5 rounded-full bg-sgroup-gold shadow-gold transition-all'
+          : 'w-3.5 h-3.5 rounded-full bg-white/15 transition-all';
+      }
+      const inputEl = document.getElementById('planilha-pin-input');
+      if (inputEl && inputEl.value !== currentDialedPin) {
+        inputEl.value = currentDialedPin;
+      }
+    }
+
+    function dialPlanilhaDigit(digit) {
+      if (currentDialedPin.length >= 6) return;
+      currentDialedPin += String(digit);
+      updatePinDots();
+      const errEl = document.getElementById('planilha-pin-error');
+      if (errEl) errEl.classList.add('hidden');
+      if (currentDialedPin === getStoredPlanilhaPin()) {
+        verifyPlanilhaPin();
+      }
+    }
+
+    function backspacePlanilhaPin() {
+      currentDialedPin = currentDialedPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function clearPlanilhaPin() {
+      currentDialedPin = '';
+      updatePinDots();
+      const errEl = document.getElementById('planilha-pin-error');
+      if (errEl) errEl.classList.add('hidden');
+    }
+
+    function syncPinFromKeyboard(input) {
+      currentDialedPin = String(input.value || '').replace(/\D/g, '').slice(0, 6);
+      input.value = currentDialedPin;
+      updatePinDots();
+      if (currentDialedPin === getStoredPlanilhaPin()) {
+        verifyPlanilhaPin();
+      }
+    }
+
+    function verifyPlanilhaPin() {
+      const expected = getStoredPlanilhaPin();
+      if (currentDialedPin === expected) {
+        planilhaUnlocked = true;
+        renderPlanilhaLockState();
+        showToast('Planilha desbloqueada com sucesso!', 'success');
+      } else {
+        const errEl = document.getElementById('planilha-pin-error');
+        if (errEl) errEl.classList.remove('hidden');
+        currentDialedPin = '';
+        updatePinDots();
+      }
+    }
+
+    function lockPlanilhaTab(notify = false) {
+      planilhaUnlocked = false;
+      renderPlanilhaLockState();
+      if (notify) showToast('Acesso à planilha bloqueado.', 'info');
+    }
+
+    function changePlanilhaPin() {
+      const newPinInput = document.getElementById('new-planilha-pin');
+      const newPin = String(newPinInput?.value || '').replace(/\D/g, '');
+      if (newPin.length < 4 || newPin.length > 6) {
+        showToast('Digite um novo PIN numérico de 4 a 6 dígitos.', 'warning');
+        return;
+      }
+      localStorage.setItem(PLANILHA_PIN_KEY, newPin);
+      if (newPinInput) newPinInput.value = '';
+      showToast('Senha (PIN) da planilha alterada com sucesso!', 'success');
+    }
+
+    // =========================================================================
+    // UTILITÁRIOS DE MÁSCARA, CLIPBOARD, CSV E BACKUP
+    // =========================================================================
+    function maskPhone(input) {
+      let v = String(input.value || '').replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        v = `(${v.slice(0, 2)})${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        v = `(${v.slice(0, 2)})${v.slice(2)}`;
+      } else if (v.length > 0) {
+        v = `(${v}`;
+      }
+      input.value = v;
+    }
+
+    function copyTextFallback(text, successMsg = 'Copiado para a área de transferência!') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyLastRowForSheets() {
+      if (!lastSavedRowTSV) return;
+      copyTextFallback(lastSavedRowTSV, 'Linha copiada! Cole diretamente na coluna B do Google Sheets.');
+    }
+
+    function copySummaryToClipboard() {
+      const txt = document.getElementById('submission-summary-text')?.textContent || '';
+      if (!txt) return;
+      copyTextFallback(txt, 'Resumo copiado para colar no WhatsApp!');
+    }
+
+    function copyAllTableForSheets() {
+      const lines = records.map(r => [
+        r.consultor,
+        r.associado,
+        r.contato,
+        r.vencimento,
+        r.status,
+        r.valoresAdicionais > 0 ? formatBRL(r.valoresAdicionais) : '',
+        r.cancelamento === '-' ? '' : r.cancelamento,
+        r.dataInicio
+      ].join('\t')).join('\n');
+      copyTextFallback(lines, `${records.length} linha(s) copiadas (Colunas B a I)!`);
+    }
+
+    function exportToCSV() {
+      const header = ['Consultor', 'Associado', 'Contato', 'Vencimento', 'Status', 'Valores Adicionais', 'Cancelamento', 'Data Inicio'];
+      const rows = records.map(r => [
+        `"${(r.consultor || '').replace(/"/g, '""')}"`,
+        `"${(r.associado || '').replace(/"/g, '""')}"`,
+        `"${(r.contato || '').replace(/"/g, '""')}"`,
+        `"${r.vencimento}"`,
+        `"${(r.status || '').replace(/"/g, '""')}"`,
+        `"${Number(r.valoresAdicionais || 0).toFixed(2).replace('.', ',')}"`,
+        `"${(r.cancelamento || '-').replace(/"/g, '""')}"`,
+        `"${(r.dataInicio || '').replace(/"/g, '""')}"`
+      ].join(';'));
+
+      const csvContent = '\uFEFF' + [header.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SGroup_Equipe_Acao_${formatDateInputISO(new Date())}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo CSV exportado com sucesso!', 'success');
+    }
+
+    function exportToJSON() {
+      const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SGroup_Backup_${formatDateInputISO(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON baixado!', 'success');
+    }
+
+    function restoreInitialData() {
+      records = INITIAL_RECORDS.map(item => ({ ...item }));
+      saveRecords();
+      updateAllUI();
+      showToast('Base inicial da Equipe de Ação restaurada!', 'info');
+    }
+  </script>
+</body>
+</html>
