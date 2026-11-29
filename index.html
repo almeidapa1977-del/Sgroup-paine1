@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SGroup Ação" />
-  <link id="dynamic-favicon" rel="icon" type="image/png" href="./icons/icon-192.png" />
-  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
-  <link id="dynamic-manifest" rel="manifest" href="./manifest.webmanifest" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="192x192" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
   <title>SGroup Nacional | Equipe de Ação</title>
   
   <!-- Tailwind CSS -->
@@ -2672,11 +2672,13 @@
     async function registerNotificationServiceWorker() {
       if (!('serviceWorker' in navigator)) return null;
       try {
+        // Samsung Internet / GitHub Pages: use a real same-origin SW file, not data/blob URLs.
         const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
         serviceWorkerRegistration = reg;
+        await navigator.serviceWorker.ready;
         return reg;
       } catch (err) {
-        console.warn('Service Worker não registrado:', err);
+        console.warn('Service Worker registration failed:', err);
         return null;
       }
     }
@@ -2778,32 +2780,43 @@
     }
 
     async function requestAndTestDeviceNotifications() {
-      await registerNotificationServiceWorker();
-
+      // Request permission immediately during the user's click, before any await.
       if (!('Notification' in window)) {
+        showToast('Este navegador não oferece suporte às notificações do sistema.', 'warning');
         updateNotificationPermissionUI();
-        sendDeviceNotification({
-          title: 'SGroup Nacional • Push Ativo',
-          body: 'Notificações Push configuradas! Você será avisado sobre novos cadastros e boletos a vencer.',
+        return;
+      }
+      let permission = Notification.permission;
+      try {
+        if (permission !== 'granted' && permission !== 'denied') {
+          permission = await Notification.requestPermission();
+        }
+      } catch (err) {
+        console.warn('Permission request failed:', err);
+        showToast('O navegador não conseguiu solicitar a permissão. Confira as permissões do site.', 'warning');
+        return;
+      }
+      updateNotificationPermissionUI();
+      if (permission !== 'granted') {
+        showToast(permission === 'denied' ? 'Notificações bloqueadas. Libere nas configurações do navegador.' : 'Permissão de notificação não concedida.', 'warning');
+        return;
+      }
+      const reg = await registerNotificationServiceWorker();
+      if (!reg) {
+        showToast('Permissão concedida, mas o Service Worker não registrou. Verifique se sw.js está publicado.', 'warning');
+      }
+      try {
+        await sendDeviceNotification({
+          title: 'SGroup Nacional • Notificação Push Ativa',
+          body: 'Este dispositivo está autorizado para alertas de novos cadastros e boletos próximos do vencimento.',
           tag: 'sgroup-test-notif',
           broadcastRemote: true
         });
-        return;
+        showToast('Permissão ativada. Teste de notificação enviado.', 'success');
+      } catch (err) {
+        console.warn('Test notification failed:', err);
+        showToast('Permissão ativada, mas o teste não foi enviado.', 'warning');
       }
-
-      try {
-        if (Notification.permission !== 'granted') {
-          await Notification.requestPermission();
-        }
-      } catch (e) {}
-
-      updateNotificationPermissionUI();
-      sendDeviceNotification({
-        title: 'SGroup Nacional • Notificação Push Ativa',
-        body: 'Perfeito! Este celular agora recebe notificações Push de novos associados e boletos próximos do vencimento.',
-        tag: 'sgroup-test-notif',
-        broadcastRemote: true
-      });
     }
 
     async function showNativeSystemPush({ title, body, tag = 'sgroup-alert', url = './' }) {
@@ -2929,15 +2942,44 @@
       try {
         const icon192 = await generateBrandCoverDataUrl(192);
         const icon512 = await generateBrandCoverDataUrl(512);
+        if (!icon192 || !icon512) return;
+
         const faviconEl = document.getElementById('dynamic-favicon');
         const appleIconEl = document.getElementById('dynamic-apple-icon');
         const coverImgEl = document.getElementById('cover-preview-img');
-        if (faviconEl) faviconEl.href = './icons/icon-192.png';
-        if (appleIconEl) appleIconEl.href = './icons/icon-192.png';
-        if (coverImgEl && icon512) coverImgEl.src = icon512;
-        // Manifest is static so Samsung Internet can reliably read it during installation.
         const manifestLinkEl = document.getElementById('dynamic-manifest');
-        if (manifestLinkEl) manifestLinkEl.href = './manifest.webmanifest';
+
+        if (faviconEl) faviconEl.href = icon192;
+        if (appleIconEl) appleIconEl.href = icon192;
+        if (coverImgEl) coverImgEl.src = icon512;
+
+        const manifestData = {
+          name: 'SGroup Nacional - Equipe de Ação',
+          short_name: 'SGroup Ação',
+          description: 'Acompanhamento, calendário de vencimentos e integração com Google Sheets da Equipe de Ação.',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#050A14',
+          theme_color: '#050A14',
+          icons: [
+            {
+              src: icon192,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: icon512,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        if (manifestLinkEl) manifestLinkEl.href = manifestUrl;
       } catch (err) {
         console.warn('Falha ao configurar capa PWA:', err);
       }
