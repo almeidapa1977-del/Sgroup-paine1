@@ -938,6 +938,12 @@
                   Salvar Conexão
                 </button>
               </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span class="text-[11px] text-slate-400">Certifique-se de que o Web App no Google Apps Script esteja implantado como <strong>"Qualquer pessoa"</strong>.</span>
+                <button type="button" onclick="copyAppsScriptTemplate()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-sgroup-gold/30 text-[11px] font-bold text-sgroup-goldLight">
+                  <i class="fa-solid fa-code mr-1"></i> Copiar Código Apps Script Oficial
+                </button>
+              </div>
             </div>
 
             <!-- Ferramentas de Backup, Senha e Cópia -->
@@ -2072,14 +2078,14 @@
       const sent = await pushRecordToGoogleSheets(savedRecord, 'upsert', originalAssociado);
 
       if (sent) {
-        await new Promise(resolve => setTimeout(resolve, 900));
+        await new Promise(resolve => setTimeout(resolve, 1600));
         await syncFromGoogleSheets(true);
       }
 
       resetForm();
 
       if (sent) {
-        showToast(`Salvo e sincronizado com a planilha: ${savedRecord.associado}!`, 'success');
+        showToast(`Salvo e enviado para a planilha: ${savedRecord.associado}!`, 'success');
       } else {
         showToast(`Salvo no painel! Verifique a conexão ou fila offline.`, 'warning');
       }
@@ -2091,14 +2097,8 @@
 
       const remaining = [];
       for (const item of automationQueue) {
-        try {
-          await fetch(webhookUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(item)
-          });
-        } catch (err) {
+        const ok = await sendPayloadToAppsScript(webhookUrl, item);
+        if (!ok) {
           remaining.push(item);
         }
       }
@@ -3176,54 +3176,75 @@
         <i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i>
         <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
       `;
-
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-8px)';
+        toast.style.transform = 'translateY(-6px)';
         setTimeout(() => toast.remove(), 300);
-      }, 3800);
+      }, 3600);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      setupHomeScreenCover();
-      loadNotificationSettings();
-      registerNotificationServiceWorker().then(() => {
-        updateNotificationPermissionUI();
-        connectPushStreamListener();
-      });
-      loadInitialRecords();
-      loadWebhookUrl();
-      loadAutomationQueue();
-      setTodayDate();
-      initCalendarDates();
-      updateLiveFormAutomation();
-      updateAllUI();
-      renderSettingsUI();
-      triggerDailyTomorrowNotification();
-      syncFromGoogleSheets(true);
-      startSilentAutoSync();
-    });
-
-    window.addEventListener('online', () => {
-      processAutomationQueue();
-    });
-
-    // =========================================================================
-    // SINCRONIZAÇÃO BIDIRECIONAL COM GOOGLE SHEETS (APPS SCRIPT)
-    // =========================================================================
-    function updateSidebarSyncStatus(statusText, isOnline = true) {
-      const badge = document.getElementById('sidebar-sync-badge');
-      const lastSyncEl = document.getElementById('sidebar-last-sync');
-      if (badge) {
-        badge.className = isOnline
+    function updateSidebarSyncStatus(text, isOnline = true) {
+      const textEl = document.getElementById('sidebar-last-sync');
+      const badgeEl = document.getElementById('sidebar-sync-badge');
+      if (textEl) textEl.textContent = text;
+      if (badgeEl) {
+        badgeEl.className = isOnline
           ? 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
           : 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}"></span> ${isOnline ? 'Conectado' : 'Modo Local'}`;
+        badgeEl.innerHTML = isOnline
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Conectado'
+          : '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Fila Local';
       }
-      if (lastSyncEl && statusText) {
-        lastSyncEl.textContent = statusText;
+    }
+
+    async function sendPayloadToAppsScript(webhookUrl, payload) {
+      const jsonBody = JSON.stringify(payload);
+      let delivered = false;
+
+      // 1. Tentativa direta via POST (lê resposta quando CORS estiver habilitado ou conclui no-cors)
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: jsonBody
+        });
+        delivered = true;
+      } catch (err) {
+        delivered = false;
       }
+
+      // 2. Envio redundante via GET com parâmetros (garante gravação mesmo quando o 302 do Google descarta body do POST)
+      try {
+        const sep = webhookUrl.includes('?') ? '&' : '?';
+        const r = payload.record || {};
+        const params = new URLSearchParams({
+          action: payload.action || 'upsert',
+          sheetId: payload.sheetId || SHEET_ID,
+          originalAssociado: payload.originalAssociado || r.associado || '',
+          id: String(r.id || ''),
+          sheetRow: String(r.sheetRow || ''),
+          consultor: r.consultor || '',
+          associado: r.associado || '',
+          contato: r.contato || '',
+          vencimento: String(r.vencimento || '15'),
+          status: r.status || 'Em dia',
+          valoresAdicionais: String(r.valoresAdicionais || 0),
+          cancelamento: r.cancelamento || '-',
+          dataInicio: r.dataInicio || '',
+          payload: jsonBody,
+          t: String(Date.now())
+        });
+        const getResp = await fetch(`${webhookUrl}${sep}${params.toString()}`);
+        if (getResp && getResp.ok) {
+          delivered = true;
+        }
+      } catch (err) {
+        // Mantém resultado do POST caso GET sofra bloqueio de CORS
+      }
+
+      return delivered;
     }
 
     async function pushRecordToGoogleSheets(record, action = 'upsert', originalAssociado = '') {
@@ -3253,17 +3274,12 @@
         return false;
       }
 
-      try {
-        await fetch(webhookUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+      const ok = await sendPayloadToAppsScript(webhookUrl, payload);
+      if (ok) {
         const timeStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
         updateSidebarSyncStatus(`Enviado às ${timeStr} • Equipe de Ação.`, true);
         return true;
-      } catch (err) {
+      } else {
         automationQueue.push(payload);
         saveAutomationQueue();
         updateSidebarSyncStatus('Salvo na fila offline (tentará novamente).', false);
@@ -3305,7 +3321,16 @@
             }));
 
           if (mapped.length > 0) {
-            records = mapped;
+            // Preserva registros locais recém-salvos caso a planilha ainda esteja processando a gravação
+            const remoteKeys = new Set(
+              mapped.map(r => `${(r.associado || '').trim().toLowerCase()}|${(r.consultor || '').trim().toLowerCase()}`)
+            );
+            const pendingLocal = previousSnapshot.filter(localRec => {
+              const key = `${(localRec.associado || '').trim().toLowerCase()}|${(localRec.consultor || '').trim().toLowerCase()}`;
+              return !remoteKeys.has(key) && localRec.id > 1000000000000;
+            });
+
+            records = [...mapped, ...pendingLocal];
             saveRecords();
             updateAllUI();
             await checkAndNotifySyncedChanges(previousSnapshot, records);
@@ -3549,6 +3574,136 @@
       updateAllUI();
       showToast('Base inicial da Equipe de Ação restaurada!', 'info');
     }
+
+    function copyAppsScriptTemplate() {
+      const scriptCode = `const SHEET_NAME = 'Equipe de Ação';
+
+function getTargetSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+}
+
+function doGet(e) {
+  const p = (e && e.parameter) ? e.parameter : {};
+  const action = p.action || 'list';
+  if (action === 'upsert' || action === 'delete') {
+    const payload = p.payload ? JSON.parse(p.payload) : {
+      action: action,
+      originalAssociado: p.originalAssociado || p.associado,
+      record: {
+        consultor: p.consultor,
+        associado: p.associado,
+        contato: p.contato,
+        vencimento: p.vencimento,
+        status: p.status,
+        valoresAdicionais: Number(p.valoresAdicionais || 0),
+        cancelamento: p.cancelamento || '-',
+        dataInicio: p.dataInicio || ''
+      }
+    };
+    return processMutation(payload);
+  }
+  return listRecords();
+}
+
+function doPost(e) {
+  const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+  const payload = JSON.parse(raw);
+  return processMutation(payload);
+}
+
+function processMutation(payload) {
+  const sheet = getTargetSheet();
+  const action = payload.action || 'upsert';
+  const rec = payload.record || {};
+  const targetName = String(payload.originalAssociado || rec.associado || '').trim().toLowerCase();
+  const lastRow = Math.max(sheet.getLastRow(), 6);
+  let foundRow = -1;
+
+  if (lastRow >= 7 && targetName) {
+    const values = sheet.getRange(7, 3, lastRow - 6, 1).getValues();
+    for (let i = 0; i < values.length; i++) {
+      if (String(values[i][0] || '').trim().toLowerCase() === targetName) {
+        foundRow = i + 7;
+        break;
+      }
+    }
+  }
+
+  if (action === 'delete') {
+    if (foundRow !== -1) sheet.deleteRow(foundRow);
+    return jsonOut({ ok: true, action: 'delete' });
+  }
+
+  const rowValues = [[
+    String(rec.consultor || '').toUpperCase(),
+    String(rec.associado || ''),
+    String(rec.contato || ''),
+    String(rec.vencimento || '15'),
+    String(rec.status || 'Em dia'),
+    Number(rec.valoresAdicionais || 0),
+    String(rec.cancelamento || '-'),
+    String(rec.dataInicio || '')
+  ]];
+
+  const writeRow = foundRow !== -1 ? foundRow : (lastRow + 1);
+  sheet.getRange(writeRow, 2, 1, 8).setValues(rowValues);
+  return jsonOut({ ok: true, row: writeRow });
+}
+
+function listRecords() {
+  const sheet = getTargetSheet();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 7) return jsonOut({ ok: true, records: [] });
+  const data = sheet.getRange(7, 2, lastRow - 6, 8).getValues();
+  const records = [];
+  data.forEach((row, idx) => {
+    if (String(row[1] || '').trim()) {
+      records.push({
+        id: idx + 1,
+        sheetRow: idx + 7,
+        consultor: row[0],
+        associado: row[1],
+        contato: row[2],
+        vencimento: row[3],
+        status: row[4],
+        valoresAdicionais: row[5],
+        cancelamento: row[6],
+        dataInicio: row[7]
+      });
+    }
+  });
+  return jsonOut({ ok: true, records: records });
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+      copyTextFallback(scriptCode, 'Código do Google Apps Script copiado! Cole em Extensões > Apps Script na planilha.');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      setupHomeScreenCover();
+      loadInitialRecords();
+      loadWebhookUrl();
+      loadAutomationQueue();
+      loadNotificationSettings();
+      setTodayDate();
+      initCalendarDates();
+      updateAllUI();
+      updateLiveFormAutomation();
+      await registerNotificationServiceWorker();
+      connectPushStreamListener();
+      startSilentAutoSync();
+      processAutomationQueue();
+      syncFromGoogleSheets(true);
+      triggerDailyTomorrowNotification();
+    });
+
+    window.addEventListener('online', () => {
+      processAutomationQueue();
+      syncFromGoogleSheets(true);
+    });
   </script>
 </body>
 </html>
