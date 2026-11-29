@@ -1727,22 +1727,51 @@
       const cardsContainer = document.getElementById('monthly-evolution-cards');
       const badgeEl = document.getElementById('cycle-highlight-badge');
       if (!cycleCanvas) return;
+
+      // Ciclo vigente: do dia 26 do mês anterior até o dia 25 do mês corrente.
+      // Se hoje for dia 26 ou posterior, o ciclo vigente termina no dia 25 do próximo mês.
       const today = getTodayMidnight();
-      const currentKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
-      if (badgeEl) badgeEl.textContent = `Mês atual: ${today.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}`;
+      let currentEndMonth = today.getMonth();
+      let currentEndYear = today.getFullYear();
+      if (today.getDate() >= 26) {
+        currentEndMonth += 1;
+        if (currentEndMonth > 11) { currentEndMonth = 0; currentEndYear += 1; }
+      }
+
+      const currentCycleEnd = new Date(currentEndYear, currentEndMonth, 25);
+      const currentCycleStart = new Date(currentEndYear, currentEndMonth - 1, 26);
+      const formatDate = d => `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+      if (badgeEl) badgeEl.textContent = `Ciclo atual: ${formatDate(currentCycleStart)} a ${formatDate(currentCycleEnd)}`;
+
       const map = {};
+      // Gera 12 ciclos, incluindo ciclos sem cadastro para manter continuidade do gráfico.
+      for (let offset = 11; offset >= 0; offset--) {
+        const endDate = new Date(currentEndYear, currentEndMonth - offset, 25);
+        const startDate = new Date(endDate.getFullYear(), endDate.getMonth() - 1, 26);
+        const key = `${endDate.getFullYear()}-${String(endDate.getMonth()+1).padStart(2,'0')}`;
+        const shortLabel = endDate.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('.','').toUpperCase();
+        map[key] = { key, shortLabel, rangeLabel:`${formatDate(startDate)} a ${formatDate(endDate)}`, sortVal:endDate.getFullYear()*100+endDate.getMonth()+1, count:0, adicionais:0 };
+      }
+
       records.forEach(r => {
         const dt = parseDateBR(r.dataInicio);
         if (!dt) return;
-        const key = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;
-        if (!map[key]) map[key] = {key, shortLabel:dt.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('.','').toUpperCase(),rangeLabel:dt.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),sortVal:dt.getFullYear()*100+dt.getMonth()+1,count:0,adicionais:0};
+        // Datas 26-31 entram no ciclo que fecha no dia 25 do mês seguinte.
+        let endMonth = dt.getMonth();
+        let endYear = dt.getFullYear();
+        if (dt.getDate() >= 26) {
+          endMonth += 1;
+          if (endMonth > 11) { endMonth = 0; endYear += 1; }
+        }
+        const key = `${endYear}-${String(endMonth+1).padStart(2,'0')}`;
+        if (!map[key]) return; // limita a visualização aos 12 ciclos exibidos
         map[key].count += 1;
-        map[key].adicionais += Number(r.valoresAdicionais)||0;
+        map[key].adicionais += Number(r.valoresAdicionais) || 0;
       });
-      if (!map[currentKey]) map[currentKey] = {key:currentKey,shortLabel:today.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('.','').toUpperCase(),rangeLabel:today.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),sortVal:today.getFullYear()*100+today.getMonth()+1,count:0,adicionais:0};
-      const sortedBuckets = Object.values(map).sort((a,b)=>a.sortVal-b.sortVal).slice(-12);
+
+      const sortedBuckets = Object.values(map).sort((a,b)=>a.sortVal-b.sortVal);
       if (monthlyCycleChartInstance) monthlyCycleChartInstance.destroy();
-      monthlyCycleChartInstance = new Chart(cycleCanvas,{type:'bar',data:{labels:sortedBuckets.map(b=>b.shortLabel),datasets:[{label:'Cadastros no mês',data:sortedBuckets.map(b=>b.count),backgroundColor:'rgba(56,189,248,0.7)',borderColor:'#38BDF8',borderWidth:1.5,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#E2E8F0',font:{size:11,weight:'bold'}},grid:{display:false}},y:{beginAtZero:true,ticks:{color:'#94A3B8',stepSize:1},grid:{color:'rgba(255,255,255,0.06)'}}}}});
+      monthlyCycleChartInstance = new Chart(cycleCanvas,{type:'bar',data:{labels:sortedBuckets.map(b=>b.shortLabel),datasets:[{label:'Cadastros (ciclo 26 a 25)',data:sortedBuckets.map(b=>b.count),backgroundColor:'rgba(56,189,248,0.7)',borderColor:'#38BDF8',borderWidth:1.5,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.parsed.y} cadastro(s)`}}},scales:{x:{ticks:{color:'#E2E8F0',font:{size:11,weight:'bold'}},grid:{display:false}},y:{beginAtZero:true,ticks:{color:'#94A3B8',stepSize:1},grid:{color:'rgba(255,255,255,0.06)'}}}}});
       if (cardsContainer) cardsContainer.innerHTML = sortedBuckets.slice(-4).reverse().map(b=>`<div class="p-3 rounded-xl bg-sgroup-dark/80 border border-white/10 space-y-1"><div class="flex items-center justify-between"><span class="text-xs font-extrabold text-sgroup-goldLight">${escapeHtml(b.shortLabel)}</span><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[11px] font-extrabold">${b.count} cadastro(s)</span></div><p class="text-[11px] text-slate-400">${escapeHtml(b.rangeLabel)}</p></div>`).join('');
     }
 
@@ -1965,7 +1994,7 @@
           dataInicio
         };
         records.push(savedRecord);
-        await notifyNewAssociateRegistration(savedRecord);
+        Promise.resolve(notifyNewAssociateRegistration(savedRecord)).catch(() => {});
       }
 
       saveRecords();
@@ -2005,22 +2034,29 @@
         else webhookWarning.classList.add('hidden');
       }
 
+      const submitBtn = document.getElementById('btn-submit-form');
       const btnLabel = document.getElementById('btn-submit-label');
-      if (btnLabel) btnLabel.textContent = 'Sincronizando com a Planilha...';
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Enviando (máx. 12 segundos)...';
 
-      const sent = await pushRecordToGoogleSheets(savedRecord, 'upsert', originalAssociado);
-
-      if (sent) {
-        await new Promise(resolve => setTimeout(resolve, 1600));
-        await syncFromGoogleSheets(true);
-      }
-
+      // O cadastro local já está salvo; não deixe notificações/sincronização travarem o formulário.
+      let sent = false;
+      try {
+        sent = await Promise.race([
+          pushRecordToGoogleSheets(savedRecord, 'upsert', originalAssociado),
+          new Promise(resolve => setTimeout(() => resolve(false), 12000))
+        ]);
+      } catch (err) { sent = false; }
       resetForm();
+      if (submitBtn) submitBtn.disabled = false;
+      if (btnLabel) btnLabel.textContent = 'Salvar e Automatizar na Planilha';
 
       if (sent) {
-        showToast(`Salvo e enviado para a planilha: ${savedRecord.associado}!`, 'success');
+        showToast(`Cadastro enviado: ${savedRecord.associado}. Atualizando painel...`, 'success');
+        // Atualização em segundo plano, sem bloquear o cadastro seguinte.
+        syncFromGoogleSheets(true).catch(() => {});
       } else {
-        showToast(`Salvo no painel! Verifique a conexão ou fila offline.`, 'warning');
+        showToast(`Cadastro guardado no aparelho, mas envio não confirmado. Ele ficou na fila para tentar novamente.`, 'warning');
       }
     }
 
@@ -3024,51 +3060,38 @@
 
     async function sendPayloadToAppsScript(webhookUrl, payload) {
       const jsonBody = JSON.stringify(payload);
-      let delivered = false;
-
-      // 1. Tentativa direta via POST (lê resposta quando CORS estiver habilitado ou conclui no-cors)
+      // POST para Apps Script: no-cors é necessário em algumas hospedagens, mas resposta opaque não confirma gravação.
       try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
         await fetch(webhookUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: jsonBody
+          method: 'POST', mode: 'no-cors', signal: controller.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: jsonBody
         });
-        delivered = true;
+        clearTimeout(timer);
+        // O navegador não consegue validar a resposta opaque; a sincronização de leitura posterior valida os dados.
+        return true;
       } catch (err) {
-        delivered = false;
+        // Fallback GET abaixo.
       }
 
-      // 2. Envio redundante via GET com parâmetros (garante gravação mesmo quando o 302 do Google descarta body do POST)
       try {
         const sep = webhookUrl.includes('?') ? '&' : '?';
         const r = payload.record || {};
         const params = new URLSearchParams({
-          action: payload.action || 'upsert',
-          sheetId: payload.sheetId || SHEET_ID,
-          originalAssociado: payload.originalAssociado || r.associado || '',
-          id: String(r.id || ''),
-          sheetRow: String(r.sheetRow || ''),
-          consultor: r.consultor || '',
-          associado: r.associado || '',
-          contato: r.contato || '',
-          vencimento: String(r.vencimento || '15'),
-          status: r.status || 'Em dia',
-          valoresAdicionais: String(r.valoresAdicionais || 0),
-          cancelamento: r.cancelamento || '-',
-          dataInicio: r.dataInicio || '',
-          payload: jsonBody,
-          t: String(Date.now())
+          action: payload.action || 'upsert', originalAssociado: payload.originalAssociado || r.associado || '',
+          id: String(r.id || ''), sheetRow: String(r.sheetRow || ''), consultor: r.consultor || '',
+          associado: r.associado || '', contato: r.contato || '', vencimento: String(r.vencimento || '15'),
+          status: r.status || 'Em dia', valoresAdicionais: String(r.valoresAdicionais || 0),
+          cancelamento: r.cancelamento || '-', dataInicio: r.dataInicio || '', payload: jsonBody, t: String(Date.now())
         });
-        const getResp = await fetch(`${webhookUrl}${sep}${params.toString()}`);
-        if (getResp && getResp.ok) {
-          delivered = true;
-        }
-      } catch (err) {
-        // Mantém resultado do POST caso GET sofra bloqueio de CORS
-      }
-
-      return delivered;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        const getResp = await fetch(`${webhookUrl}${sep}${params.toString()}`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (getResp.ok) return true;
+      } catch (err) {}
+      return false;
     }
 
     async function pushRecordToGoogleSheets(record, action = 'upsert', originalAssociado = '') {
